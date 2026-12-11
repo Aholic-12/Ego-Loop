@@ -1,0 +1,15 @@
+{
+  "id": "T01",
+  "title": "真实采集上行 · 远程重新采集 · 断电超时",
+  "status": "pass",
+  "at": "2026-12-11T03:40:30.877Z",
+  "detail": "上行 3 条一致；<code>req_261211034030_8f8180</code> 关联到新观测 <code>obs_kdev01_10aea986</code>；超时命令 <code>req_261211034030_ffb307</code> 置为 expired 且无完成时间。",
+  "evidence": "evidence/raw/T01.json",
+  "facts": {
+    "rid": "req_261211034030_8f8180",
+    "sid": "req_261211034030_ffb307",
+    "uplink": 3,
+    "linked_obs": "obs_kdev01_10aea986"
+  },
+  "duration_ms": 1899
+}
