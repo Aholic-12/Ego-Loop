@@ -1,0 +1,16 @@
+{
+  "name": "egolink-server",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Ego Link 端云协同交互原型 —— VPS 服务端（零第三方依赖，Node >= 22）",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node test/run-tests.mjs",
+    "seed": "node test/seed.mjs"
+  }
+}
