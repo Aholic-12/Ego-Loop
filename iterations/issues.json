@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "category": "交互",
+    "problem": "来源未声明的观测被当成默认值，页面显示 `undefined`（`T06` 首轮）",
+    "fix": "`observation.js` 统一降级 synthetic 并写 `origin_not_declared`；前端空值兜底",
+    "regression": "`evidence/raw/T06.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T06.json",
+      "server/src/domain/observation.js"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "交互",
+    "problem": "蜂鸣配方把次数写进 message，页面出现无意义数字",
+    "fix": "`feedback.js` 改为 `pattern` 字段，前端显示模式与次数",
+    "regression": "`evidence/raw/T08.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T08.json",
+      "server/src/domain/feedback.js"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "交互",
+    "problem": "视觉卡片在无视觉证据时只有标签，无法观察画面",
+    "fix": "`vision.js` 生成带房间/人形示意与置信纹理的 SVG 帧",
+    "regression": "页面截图 `screenshots/console.png`",
+    "evidence_refs": [
+      "screenshots/console.png",
+      "server/src/domain/vision.js"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "交互",
+    "problem": "传感矩阵没有采集节奏信息，陈旧数据不直观",
+    "fix": "前端加入迷你折线与“最后一次有效时间”，`app.js` 渲染数据年龄",
+    "regression": "页面截图，`T06` 通过",
+    "evidence_refs": [
+      "evidence/raw/T06.json",
+      "web/assets/app.js"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "模型",
+    "problem": "低置信度视觉一度只做页面提示，未进入冲突层",
+    "fix": "`context.js` 增加 `low_confidence_vision` 冲突与处理策略",
+    "regression": "`evidence/raw/T04.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T04.json",
+      "server/src/domain/context.js"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "交互",
+    "problem": "迟到 ack 可覆盖 cancelled 状态",
+    "fix": "`command.js` 设终态不可翻转，迟到写 `suppressed_by_state`",
+    "regression": "`evidence/raw/T05.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T05.json",
+      "server/src/domain/command.js"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "端侧/测试",
+    "problem": "遗留排队命令干扰后续用例断言",
+    "fix": "测试脚本在关键用例前 `pollAll()`；服务端读取前 `sweepExpired()`",
+    "regression": "`evidence/raw/T01.json`、`T11.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T01.json",
+      "evidence/raw/T11.json"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "模型/NLU",
+    "problem": "“拍一张图”未命中采集意图",
+    "fix": "`nlu.js` 正则补充“张”",
+    "regression": "`evidence/raw/T02.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T02.json",
+      "server/src/domain/nlu.js"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "端侧",
+    "problem": "设备侧过期判断引用不存在的 `ucalendar` 模块",
+    "fix": "`board/main.py` 改用 `time.mktime` 比较 UTC 时间",
+    "regression": "板端静态检查通过，实物待补验",
+    "evidence_refs": [
+      "board/main.py"
+    ]
+  },
+  {
+    "id": 10,
+    "category": "交互",
+    "problem": "GNSS 无解与模块故障表述易混淆",
+    "fix": "文案固定为“本次无有效观测”，不推断故障或风险",
+    "regression": "`evidence/raw/T07.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T07.json"
+    ]
+  },
+  {
+    "id": 11,
+    "category": "交互",
+    "problem": "用户偏好生效被误解为在线学习",
+    "fix": "文档与页面统一为“显式规则调整，可回退”，并记录规则版本",
+    "regression": "`evidence/raw/T08.json` PASS",
+    "evidence_refs": [
+      "evidence/raw/T08.json"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "测试",
+    "problem": "自动化场景混入仿真数据，容易被误读为实物证据",
+    "fix": "每个用例记录 `run_location`，报告列出诚实边界",
+    "regression": "`evidence/latest.json`",
+    "evidence_refs": [
+      "evidence/latest.json"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "模型/交互",
+    "problem": "深色 UI 暗像素多，早期遮挡规则会把正常页面误判为遮挡",
+    "fix": "`image.js` 改为“暗像素 + 低边缘 + 低熵”联合判定，并加入暗块比例",
+    "regression": "`evidence/real-vision.json` 6/6 PASS",
+    "evidence_refs": [
+      "evidence/real-vision.json",
+      "server/src/domain/image.js"
+    ]
+  },
+  {
+    "id": 14,
+    "category": "交互",
+    "problem": "质量分对遮挡图仍有 0.387，看起来像可用",
+    "fix": "对 occluded/too_dark 降权 0.55，overexposed/low_detail 降权 0.75",
+    "regression": "遮挡 0.256 vs 可用 0.570",
+    "evidence_refs": []
+  }
+]

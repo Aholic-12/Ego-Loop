@@ -28,6 +28,27 @@ bash scripts/verify.sh         # 一条命令自检
 
 不需要 `npm install`（Node ≥ 22.5，使用内置 `node:sqlite`）。部署细节见 [docs/01-部署与版本说明.md](docs/01-部署与版本说明.md)。
 
+## 迭代数据与证据（机器可读）
+
+`iterations/` 是直接从仓库真实文件生成的**数据**，不是展示页。每条证据都有真实路径、sha256、字节数、修改时间和引用关系，`verify` 脚本会重算哈希并校验引用是否打不开：
+
+| 文件 | 内容 |
+|---|---|
+| `iterations/iterations.json` | 9 轮阶段迭代 I0—I8：目标、改动、关联周次、提交、证据路径 |
+| `iterations/issues.json` | 14 条「问题—证据—修改—回归」记录 |
+| `iterations/commits.json` | 15 个真实提交：哈希、时间、主题、变更文件 |
+| `iterations/evidence.json` | 100 条证据索引：哈希、来源标注、被谁引用、是否存在 |
+| `iterations/tests.json` | 最近一次 T01—T12 汇总，自动从 `evidence/latest.json` 提取 |
+| `iterations/ledger.md` | 上述数据渲染的可读账本 |
+| `iterations/README.md` | 数据字典与核验方法 |
+
+```bash
+python scripts/gen-iteration-data.py      # 从 docs/07、docs/12、git log、evidence 重建
+python scripts/verify-iteration-data.py   # 重算哈希，校验引用与提交
+```
+
+口径：`source=real-pixels` 是真实像素，`automated-run` 是脚本实跑，`screen-capture` 是截图，`template-unfilled` 是空模板；`/api/*` 标为 `api-endpoint`、`data/*` 标为 `runtime-artifact`，两者都不当文件证据。
+
 ## 18 周工作流
 
 每周固定走同一条流水线，因此 18 周记录结构一致、可逐项抽查：

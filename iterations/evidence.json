@@ -1,0 +1,1610 @@
+[
+  {
+    "path": "/api/workflow",
+    "exists": true,
+    "kind": "api-endpoint",
+    "source": "api-contract",
+    "note": "接口引用，不是文件证据；可用 curl 对该路径核对响应",
+    "referenced_by": {
+      "iterations": [
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": null,
+    "bytes": 0,
+    "modified_at": null
+  },
+  {
+    "path": "CHANGELOG.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "255574a62569f05a1c37d33803042d0b624cbab2baedbdbe7a3a063e121ced7d",
+    "bytes": 2333,
+    "modified_at": "2026-12-14T01:52:16+00:00"
+  },
+  {
+    "path": "README.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "51e1496b045e80ac1f9c92b2b9b8144e89d66a3e1ae6c424b8730cb3e0f07d0e",
+    "bytes": 8495,
+    "modified_at": "2026-12-14T02:20:10+00:00"
+  },
+  {
+    "path": "board-sim/device-agent.mjs",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "18b0726e87298fc7dc34e5102787b47f5c52f3e85d53caea1f4b36a8f82f25fd",
+    "bytes": 12383,
+    "modified_at": "2026-12-11T03:11:19+00:00"
+  },
+  {
+    "path": "board/config.example.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        3
+      ]
+    },
+    "sha256": "5fc622d816e971cb74a3d7e136bb4eb1612d2536e8acd7d666c4303bfce888bf",
+    "bytes": 2528,
+    "modified_at": "2026-12-11T03:11:52+00:00"
+  },
+  {
+    "path": "board/drivers/button.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "6bd359510b93491b2fc6f45b4634af9b9f1f7502c8699fe040c4f59caed2a5ec",
+    "bytes": 1389,
+    "modified_at": "2026-12-11T03:34:34+00:00"
+  },
+  {
+    "path": "board/drivers/feedback.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "027f87eac1914c0445643afa928ffb782b9798265f351860bb0ae1cf67a0fd28",
+    "bytes": 6080,
+    "modified_at": "2026-12-11T03:34:44+00:00"
+  },
+  {
+    "path": "board/drivers/net.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "aced0b91221f78ea6ed79d4268d5b4ffb4bcf72ea0a32e9ed8e3b238a9555a0c",
+    "bytes": 2236,
+    "modified_at": "2026-12-11T03:34:49+00:00"
+  },
+  {
+    "path": "board/main.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        9
+      ],
+      "weeks": []
+    },
+    "sha256": "d3a8116a4ab0432e465135a6e3f4380c673b7bbcd158dcbbaad875fb6c415074",
+    "bytes": 12720,
+    "modified_at": "2026-12-11T03:34:53+00:00"
+  },
+  {
+    "path": "data/frames/",
+    "exists": true,
+    "kind": "runtime-artifact",
+    "source": "runtime-generated",
+    "note": "服务端运行时生成，按 .gitignore 不入库；不作为可核对证据",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": null,
+    "bytes": 0,
+    "modified_at": null
+  },
+  {
+    "path": "docs/01-部署与版本说明.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "84d0bed3a878f88ca97c4b310ae335b6d2c33a275f4bdfc798a2ac36c5849994",
+    "bytes": 4923,
+    "modified_at": "2026-12-14T01:53:34+00:00"
+  },
+  {
+    "path": "docs/02-接口与状态说明.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "cd0a5856d6914894bd492c96cdbe5d0e999dd2c9aebeb6041580ad1594894c38",
+    "bytes": 4603,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/03-合并测试报告.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "867194c223d9d321cc393c2ec2eb0707625c0ecb277328c371ec75b7e7e5a3c2",
+    "bytes": 5415,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/04-个人迁移贡献索引.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        17
+      ]
+    },
+    "sha256": "c0f891299aca2ab88e6e381934fe06ff3e9a518b3df221f253ab3c316ded9c30",
+    "bytes": 3918,
+    "modified_at": "2026-12-11T03:36:47+00:00"
+  },
+  {
+    "path": "docs/05-AI使用说明.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "ecfd446a35a1f1c44c1972f9a7d3f21dc5bfd5f1b7688374d8be8f3e9c4123dc",
+    "bytes": 2548,
+    "modified_at": "2026-12-11T03:36:57+00:00"
+  },
+  {
+    "path": "docs/06-安全检查与能力边界.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "5e6ccfdf74ef6bd4e2ea0bc42629627d353411343574f621245e632693cf0c57",
+    "bytes": 3461,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/07-问题归因与迭代记录.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "e35931e7ea626b88d1c1a2b84cfe5b1ef66523f2ef912052ace55657db0c3cb4",
+    "bytes": 3453,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/08-答辩讲稿与自评.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "ad271f28ff4c6c29df5b8f296cbe2b8e45dff0ab2d170bbe65e57afaba292cd9",
+    "bytes": 4960,
+    "modified_at": "2026-12-11T03:37:26+00:00"
+  },
+  {
+    "path": "docs/09-用户测试记录说明.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "28aa9db09c55e3bcd3258bd1d673f998bf5d261050cdb97949b4c4b54f921079",
+    "bytes": 1852,
+    "modified_at": "2026-12-11T03:37:32+00:00"
+  },
+  {
+    "path": "docs/10-真机联调与取证指南.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "cdbe3bc2ab5c24fc3fedde94f3aee9c751b06c88567bf7ac9b02d04e7b317d82",
+    "bytes": 3851,
+    "modified_at": "2026-12-14T01:06:20+00:00"
+  },
+  {
+    "path": "docs/11-真实图像与主机遥测说明.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        13
+      ]
+    },
+    "sha256": "aed2f0346e19f59c77fa2fad60d8b30625cc14e966dc5e4f5133a0ed774fe825",
+    "bytes": 4044,
+    "modified_at": "2026-12-14T01:06:28+00:00"
+  },
+  {
+    "path": "docs/12-迭代记录.md",
+    "exists": true,
+    "kind": "document",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "793b9f7d26aea2d2e35a7478374e7c6400f611794eb009b560f70a9b9c7e9c07",
+    "bytes": 6938,
+    "modified_at": "2026-12-14T02:20:15+00:00"
+  },
+  {
+    "path": "docs/user-tests/round1.md",
+    "exists": true,
+    "kind": "user-test-template",
+    "source": "template-unfilled",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "569686edab6b37f0bc40f4ad9d263efc85b5ccb2dd2fdd1236539b7b79816af6",
+    "bytes": 1114,
+    "modified_at": "2026-12-11T03:37:40+00:00"
+  },
+  {
+    "path": "docs/user-tests/round2.md",
+    "exists": true,
+    "kind": "user-test-template",
+    "source": "template-unfilled",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "f8893fbb2d95c0c66a3892877c19a94835f0ce93a0be778d5d7864e16fceb628",
+    "bytes": 1190,
+    "modified_at": "2026-12-11T03:37:45+00:00"
+  },
+  {
+    "path": "docs/weeks/w01.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        1
+      ]
+    },
+    "sha256": "4047ff68d8165cae9efb38d9936476f48965c3d4e997f334023c5118d817b94a",
+    "bytes": 2449,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/weeks/w02.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        2
+      ]
+    },
+    "sha256": "c9410a6278d057336fabfb981af985a337e7e43f7dc870a41f55656449dd2138",
+    "bytes": 1966,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w03.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        3
+      ]
+    },
+    "sha256": "b92dddbcfe81c57984e7e056f33e013ad4fe60d23aa8456d322ed754af04f4bc",
+    "bytes": 1847,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w04.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        4
+      ]
+    },
+    "sha256": "1b53c799ae7cfb2b37488de8d7c5e6791c99f868f25e6f02b2079f57509e228a",
+    "bytes": 1751,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w05.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        5
+      ]
+    },
+    "sha256": "bb7ef859caf8f33d27726247d83eeb6b688609bfe754e17cdb132e8a5b13b170",
+    "bytes": 1757,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w06.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        6
+      ]
+    },
+    "sha256": "924ba98eb11e87ad7905ad19c997e33a3cfa15d6542c1f462d0cbd63fdcd03fb",
+    "bytes": 1716,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w07.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        7
+      ]
+    },
+    "sha256": "813c88bc147832bac9ecea9245a5694c7a6914ff3fe669f5652587909e90c634",
+    "bytes": 1659,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w08.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        8
+      ]
+    },
+    "sha256": "9b4e5208302141dff0397d4f72be7c7b3a7e777af8c55684e211cba72695e185",
+    "bytes": 1863,
+    "modified_at": "2026-12-14T01:06:41+00:00"
+  },
+  {
+    "path": "docs/weeks/w09.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        9
+      ]
+    },
+    "sha256": "4815706714c54d55bdcc16899df94d14f912450e1a2456ee3949288562fe614c",
+    "bytes": 1800,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w10.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        10
+      ]
+    },
+    "sha256": "71f51f09fb4b1fcfbc3801a03feb86395256c0304b23dc16432b2426094c9caf",
+    "bytes": 1685,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w11.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        11
+      ]
+    },
+    "sha256": "e17532fe79b3c4f779488e61524d4c19ef2bd363797dcc9bef33c2fd8eff208e",
+    "bytes": 1633,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w12.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        12
+      ]
+    },
+    "sha256": "f649065c072be249dad34346bfc21eaf538123b518890b75cc57ef03540c479d",
+    "bytes": 1633,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w13.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        13
+      ]
+    },
+    "sha256": "c9546c911754b0e476b089c7a991843208c7bb1deddd811e919d8234df2e1ab3",
+    "bytes": 1668,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w14.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        14
+      ]
+    },
+    "sha256": "11b40872f5ca323d63c645a8ffa52e50051dea0823fe63d1fbc5ae3345969b8d",
+    "bytes": 1665,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w15.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        15
+      ]
+    },
+    "sha256": "465d7af9c991eb3d2a71c588d1226fa28a06a3bb3ed9f51c0dd14ce7c3e0e71a",
+    "bytes": 1670,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w16.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        16
+      ]
+    },
+    "sha256": "9e96b6463cbe95fd7bf61da83f442c6de971007c2bb327f0b07edf61ae1d7fda",
+    "bytes": 1686,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w17.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        17
+      ]
+    },
+    "sha256": "5d4e2e9c67c771598f10449d18ab0d08b7d827bbac974e0f366b80368a00d2db",
+    "bytes": 1552,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "docs/weeks/w18.md",
+    "exists": true,
+    "kind": "weekly-record",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        18
+      ]
+    },
+    "sha256": "665b35bc72e2929191bae7576d7acf2d83f6c0aa9998e8818a4fc4d44696f56a",
+    "bytes": 1703,
+    "modified_at": "2026-12-11T03:35:52+00:00"
+  },
+  {
+    "path": "evidence/frames/photo-live.png",
+    "exists": true,
+    "kind": "image-evidence",
+    "source": "real-pixels",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "95f2d008701ae55012749748f2d93ee1efdca4f9723c427fb265444145b626e2",
+    "bytes": 573387,
+    "modified_at": "2026-12-14T01:29:52+00:00"
+  },
+  {
+    "path": "evidence/frames/screen-live.png",
+    "exists": true,
+    "kind": "image-evidence",
+    "source": "real-pixels",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "e66f37f107e78a89e62e675cade58d145ede714cbac857bc1efd3cb4bafe6d55",
+    "bytes": 737527,
+    "modified_at": "2026-12-14T01:29:51+00:00"
+  },
+  {
+    "path": "evidence/frames/screen-occluded.png",
+    "exists": true,
+    "kind": "image-evidence",
+    "source": "real-pixels",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "9499ba1de5e4c26dc221b0ccc3c033227ca6288b51c5ce2aa0fb7defe7d9aa97",
+    "bytes": 292471,
+    "modified_at": "2026-12-14T01:29:51+00:00"
+  },
+  {
+    "path": "evidence/latest.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [
+        12
+      ],
+      "weeks": [
+        16
+      ]
+    },
+    "sha256": "62a980c50772c3a946b7a767398d2719dba1afcd4fc12a42bea55e6682fdffd1",
+    "bytes": 9618,
+    "modified_at": "2026-12-14T02:09:37+00:00"
+  },
+  {
+    "path": "evidence/raw/T01.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I0"
+      ],
+      "issues": [
+        7
+      ],
+      "weeks": [
+        1,
+        2
+      ]
+    },
+    "sha256": "da2052ee0af203073b246854601cb80ec5c3e7887a93108543d7f56e0990d0de",
+    "bytes": 571,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T02.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I1"
+      ],
+      "issues": [
+        8
+      ],
+      "weeks": [
+        5
+      ]
+    },
+    "sha256": "8f67ee47ff355a9b8c87ac5d12aceead8545fb805fad803da42984e69f2069c5",
+    "bytes": 622,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T03.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I2"
+      ],
+      "issues": [],
+      "weeks": [
+        7,
+        8,
+        12
+      ]
+    },
+    "sha256": "44eda91fcf9d493538ad9e2695f6a868e5c8ec42f8a3e571facc3f83af60e039",
+    "bytes": 526,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T04.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I1"
+      ],
+      "issues": [
+        5
+      ],
+      "weeks": [
+        4,
+        6,
+        8
+      ]
+    },
+    "sha256": "aeca39ee55f004440176553438513e8006384228746a712c421460c1e70c85fa",
+    "bytes": 523,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T05.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I1"
+      ],
+      "issues": [
+        6
+      ],
+      "weeks": [
+        6,
+        15
+      ]
+    },
+    "sha256": "52f312b7c211b88a4c4afe7e918a6498d637f2800d25a5139707ed69c02fd223",
+    "bytes": 547,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T06.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I3"
+      ],
+      "issues": [
+        1,
+        4
+      ],
+      "weeks": [
+        1,
+        7,
+        10
+      ]
+    },
+    "sha256": "2b7b249afca6036d443cef581cbb3fdd9d5bb0b6031c91d981aa54d421f216dd",
+    "bytes": 542,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T07.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I3"
+      ],
+      "issues": [
+        10
+      ],
+      "weeks": [
+        10,
+        11
+      ]
+    },
+    "sha256": "ea2906252674360fc87ca3bf17e4734d32d5043faa5bb12aea5fb70627db1559",
+    "bytes": 597,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T08.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I0",
+        "I2"
+      ],
+      "issues": [
+        2,
+        11
+      ],
+      "weeks": [
+        3,
+        9,
+        12
+      ]
+    },
+    "sha256": "85f690d9f22cc6435073b6c311fff08d95e09c7189678f10306bf9cc287b3b8c",
+    "bytes": 518,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T09.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I4"
+      ],
+      "issues": [],
+      "weeks": [
+        13,
+        14
+      ]
+    },
+    "sha256": "53b80c1a3397232376ac313fa9d6f4b018cfecc54aad72632090c6b583a31750",
+    "bytes": 539,
+    "modified_at": "2026-12-14T02:09:34+00:00"
+  },
+  {
+    "path": "evidence/raw/T10.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I4"
+      ],
+      "issues": [],
+      "weeks": [
+        14
+      ]
+    },
+    "sha256": "d0cbf406b142b00f81cb7c79f000accf52b1924ea607e358edf827efa67cbc31",
+    "bytes": 450,
+    "modified_at": "2026-12-14T02:09:35+00:00"
+  },
+  {
+    "path": "evidence/raw/T11.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I4"
+      ],
+      "issues": [
+        7
+      ],
+      "weeks": [
+        2,
+        15
+      ]
+    },
+    "sha256": "fc0c79268df4dc55b254cf922ad22ff23067897d07987684801e8466f6332512",
+    "bytes": 571,
+    "modified_at": "2026-12-14T02:09:36+00:00"
+  },
+  {
+    "path": "evidence/raw/T12.json",
+    "exists": true,
+    "kind": "test-case-raw",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [
+        "I3"
+      ],
+      "issues": [],
+      "weeks": [
+        4,
+        9,
+        11
+      ]
+    },
+    "sha256": "13628456cef3e93e8f22cdb9da8dd4a9362b5913bfbde4b86e5eaf32e2cccca9",
+    "bytes": 649,
+    "modified_at": "2026-12-14T02:09:37+00:00"
+  },
+  {
+    "path": "evidence/real-vision.json",
+    "exists": true,
+    "kind": "image-evidence",
+    "source": "real-pixels",
+    "referenced_by": {
+      "iterations": [
+        "I6"
+      ],
+      "issues": [
+        13
+      ],
+      "weeks": [
+        8
+      ]
+    },
+    "sha256": "f1d4202c03f57a6e185e840a5b16a211a6d42668a5ecc20c078ca582ffccbb84",
+    "bytes": 3489,
+    "modified_at": "2026-12-14T01:29:52+00:00"
+  },
+  {
+    "path": "evidence/run-20261211031059.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "11578e5e9e7717ac5472001b4a6339115d3f50fc30f726ddaed5dad915e35e16",
+    "bytes": 7604,
+    "modified_at": "2026-12-11T03:11:03+00:00"
+  },
+  {
+    "path": "evidence/run-20261211031125.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "4b2fae707347f475da6373b03b351bc9e113c799ba48398277603b8c46797303",
+    "bytes": 9248,
+    "modified_at": "2026-12-11T03:11:30+00:00"
+  },
+  {
+    "path": "evidence/run-20261211031136.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "9acc72c61ba3b07404e36d09bcb1e3ec83845dc1999ecc593524d3775a651e5c",
+    "bytes": 9615,
+    "modified_at": "2026-12-11T03:11:41+00:00"
+  },
+  {
+    "path": "evidence/run-20261211034030.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "6cf87f42de103f45cb77968241d1cc57e1f7475fe155090efcfb530bf72bf757",
+    "bytes": 9581,
+    "modified_at": "2026-12-11T03:40:36+00:00"
+  },
+  {
+    "path": "evidence/run-20261214010710.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "98cd3c0d3a2291f0ed0bd60389a2a91fb99f84cfd65267aa93143d91ab29158e",
+    "bytes": 9616,
+    "modified_at": "2026-12-14T01:07:15+00:00"
+  },
+  {
+    "path": "evidence/run-20261214010837.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "1fa8812f8a9ab193813df03519545ffb0ca61dda228fc32a089bb26e4dd9daa7",
+    "bytes": 9616,
+    "modified_at": "2026-12-14T01:08:42+00:00"
+  },
+  {
+    "path": "evidence/run-20261214010849.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "2a4d9327baf8e6144bc1b27f10f7b5f3f6e23093ae68c6517c11e07e892b7b7a",
+    "bytes": 9585,
+    "modified_at": "2026-12-14T01:08:54+00:00"
+  },
+  {
+    "path": "evidence/run-20261214010901.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "898a57e00cbe775b2c4a309af82fdb652165aa7a00ac67d96694ca12c02edc56",
+    "bytes": 9616,
+    "modified_at": "2026-12-14T01:09:07+00:00"
+  },
+  {
+    "path": "evidence/run-20261214013108.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "a68be46059443cab2b20e2d9dc4147f507327f7c2dd101d8a2d28a686c143472",
+    "bytes": 9615,
+    "modified_at": "2026-12-14T01:31:14+00:00"
+  },
+  {
+    "path": "evidence/run-20261214015917.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "5877f2cb0e869a717e06f3fd4e48938a1989d72d2f6261cf4b2677aee8e54e40",
+    "bytes": 9618,
+    "modified_at": "2026-12-14T01:59:23+00:00"
+  },
+  {
+    "path": "evidence/run-20261214020932.json",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "62a980c50772c3a946b7a767398d2719dba1afcd4fc12a42bea55e6682fdffd1",
+    "bytes": 9618,
+    "modified_at": "2026-12-14T02:09:37+00:00"
+  },
+  {
+    "path": "evidence/run-log.txt",
+    "exists": true,
+    "kind": "test-run",
+    "source": "automated-run",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": [
+        17
+      ]
+    },
+    "sha256": "474461d7511e0248db662476e26125b23d3bfc06958f3a382c29a3708bae867f",
+    "bytes": 975,
+    "modified_at": "2026-12-14T02:09:37+00:00"
+  },
+  {
+    "path": "screenshots/console.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I7"
+      ],
+      "issues": [
+        3
+      ],
+      "weeks": [
+        5,
+        18
+      ]
+    },
+    "sha256": "87a6281f5b6d27fd3638038c636d5ab38e81f4648465a49b714a45ebea1dbd0a",
+    "bytes": 428784,
+    "modified_at": "2026-12-14T01:58:51+00:00"
+  },
+  {
+    "path": "screenshots/defense.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [],
+      "weeks": [
+        18
+      ]
+    },
+    "sha256": "4880b49f3dab82f6354c78e0a053e8caf2787ab458947fc7335a1c0227a9f4ff",
+    "bytes": 347979,
+    "modified_at": "2026-12-14T02:00:42+00:00"
+  },
+  {
+    "path": "screenshots/docs.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "3f1dca14f1fb66e69cb140883f9aa0ecebf39b11669460c8c8cf914527449d03",
+    "bytes": 338381,
+    "modified_at": "2026-12-14T02:00:41+00:00"
+  },
+  {
+    "path": "screenshots/dossier-cover.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "d546874169aec4ef27d6e99aa390d003e0fab81ba823b8d5b23b478932387e56",
+    "bytes": 231277,
+    "modified_at": "2026-12-14T02:08:38+00:00"
+  },
+  {
+    "path": "screenshots/dossier-docs.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "44879fb52abed4bad67c6d0c72e6442a7355c5d7e568b997d2678bcc1ef50f1a",
+    "bytes": 224774,
+    "modified_at": "2026-12-14T02:08:40+00:00"
+  },
+  {
+    "path": "screenshots/dossier-evidence.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "d1512134239452914af391dd427b9cb409de0524ec12f22408ff20866010f31f",
+    "bytes": 208510,
+    "modified_at": "2026-12-14T02:10:04+00:00"
+  },
+  {
+    "path": "screenshots/dossier-mobile.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "6cace2cd2d9132a1d185958ad3630507689ad0775926973e1608cab5e0bcf1e0",
+    "bytes": 167084,
+    "modified_at": "2026-12-14T01:57:37+00:00"
+  },
+  {
+    "path": "screenshots/dossier-self.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "39fd77ae645775abeb5a01c44ee019eb0ea5e0d572d40ef08aa8b75610f8b9a4",
+    "bytes": 257329,
+    "modified_at": "2026-12-14T02:08:40+00:00"
+  },
+  {
+    "path": "screenshots/dossier-weeks.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5",
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "e2dd2b35b5cb02a705ec1db06301f617b629c66d8de716fb7ca093837721eaba",
+    "bytes": 207922,
+    "modified_at": "2026-12-14T02:08:40+00:00"
+  },
+  {
+    "path": "screenshots/mobile.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "667262ab1ff2609cf779ecf27e2f398bdf6808320d3681e80fdb45cff4354a35",
+    "bytes": 369984,
+    "modified_at": "2026-12-14T01:32:23+00:00"
+  },
+  {
+    "path": "screenshots/tests.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [],
+      "weeks": [
+        16
+      ]
+    },
+    "sha256": "b73b87c6f3e9670a4fb6e897bc98f7dd011bd12d233437f86dc6aabb4a16e624",
+    "bytes": 468000,
+    "modified_at": "2026-12-14T02:00:40+00:00"
+  },
+  {
+    "path": "screenshots/weeks.png",
+    "exists": true,
+    "kind": "screenshot",
+    "source": "screen-capture",
+    "referenced_by": {
+      "iterations": [
+        "I5"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "e1b731e5f077a2891ed2be68de9b6119103d216643d12283286df28918488220",
+    "bytes": 354764,
+    "modified_at": "2026-12-14T02:00:39+00:00"
+  },
+  {
+    "path": "scripts/gen-iteration-data.py",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "bd16ad4dd441a841c0cc51a526abf1c9eaab1a3b7e9576ee4e0148d752d0567f",
+    "bytes": 20607,
+    "modified_at": "2026-12-14T02:19:57+00:00"
+  },
+  {
+    "path": "server/src/domain/command.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        6
+      ],
+      "weeks": []
+    },
+    "sha256": "fc04e569d731d47e7c04b318c9ad15f2972a9cc5eaf4d318fe763e4dd1d851da",
+    "bytes": 10894,
+    "modified_at": "2026-12-11T03:03:30+00:00"
+  },
+  {
+    "path": "server/src/domain/context.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        5
+      ],
+      "weeks": []
+    },
+    "sha256": "2baf6e99b3d95a12410ae2c75043ab1b221ccca20470eb50a6c9ee0adf33eb8e",
+    "bytes": 10719,
+    "modified_at": "2026-12-11T03:08:40+00:00"
+  },
+  {
+    "path": "server/src/domain/feedback.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        2
+      ],
+      "weeks": []
+    },
+    "sha256": "be70a4a8bd4ea03c1acaee6d4681788c810cda1b2edabf0206a0b85fbfcce768",
+    "bytes": 6974,
+    "modified_at": "2026-12-11T03:09:23+00:00"
+  },
+  {
+    "path": "server/src/domain/image.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        13
+      ],
+      "weeks": []
+    },
+    "sha256": "40233c4801118de2e45204d13dbed30c282ffc867369299f770dd58f5305ce1f",
+    "bytes": 9493,
+    "modified_at": "2026-12-14T01:29:46+00:00"
+  },
+  {
+    "path": "server/src/domain/metrics.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "8224c6a393ac245685074c68ea585a7a93b864fcb8058895770ef2b6c90350b8",
+    "bytes": 4491,
+    "modified_at": "2026-12-11T03:04:31+00:00"
+  },
+  {
+    "path": "server/src/domain/nlu.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        8
+      ],
+      "weeks": []
+    },
+    "sha256": "184401d85628c786b4dbb1cac64892ee4d752fe3f93a09e861d5585a5478b4ac",
+    "bytes": 11793,
+    "modified_at": "2026-12-11T03:11:15+00:00"
+  },
+  {
+    "path": "server/src/domain/observation.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        1
+      ],
+      "weeks": []
+    },
+    "sha256": "965c4bda0cbd78f667fad40ff36fc1f6f5d89be16bae1944d11c0e455dbf9d8a",
+    "bytes": 10765,
+    "modified_at": "2026-12-14T01:08:17+00:00"
+  },
+  {
+    "path": "server/src/domain/vision.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        3
+      ],
+      "weeks": []
+    },
+    "sha256": "0d77629916170dc784ecc4a7c76a9f8cd4ea641a7b681b4b89b932df2c77ce94",
+    "bytes": 14991,
+    "modified_at": "2026-12-14T01:04:34+00:00"
+  },
+  {
+    "path": "server/src/index.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "333f0b2e26af7c42ef0e9c5216ae5e8ac98fe9b50c9d2b2fb60709b2e8e69447",
+    "bytes": 20078,
+    "modified_at": "2026-12-14T02:07:38+00:00"
+  },
+  {
+    "path": "server/test/run-tests.mjs",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "949b15ae50a4c26cda9932643ecb9dbf8eb84656c54d5bddc6dff12aa5157797",
+    "bytes": 32321,
+    "modified_at": "2026-12-11T03:40:30+00:00"
+  },
+  {
+    "path": "web/assets/app.js",
+    "exists": true,
+    "kind": "source",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [
+        4
+      ],
+      "weeks": []
+    },
+    "sha256": "d9e7c5c54923a19763a5ebc030a1b70c8faa4472ed0cd7330d09b46640bd4e96",
+    "bytes": 32483,
+    "modified_at": "2026-12-14T01:24:45+00:00"
+  },
+  {
+    "path": "web/console.html",
+    "exists": true,
+    "kind": "other",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "906ef76f08355b05209c68911e025664f377d908beaeff4878c005ae43cecd3d",
+    "bytes": 9039,
+    "modified_at": "2026-12-14T01:58:02+00:00"
+  },
+  {
+    "path": "workflow/README.md",
+    "exists": true,
+    "kind": "workflow-data",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "88c21740a32b87e1e269f8c5c5b05c261c010f6635aeadf68a13e2b779051abc",
+    "bytes": 3080,
+    "modified_at": "2026-12-14T01:53:17+00:00"
+  },
+  {
+    "path": "workflow/checklist.md",
+    "exists": true,
+    "kind": "workflow-data",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "b023813076918ab5d85e8c67e0807999c2ac8a8495bc60b2de22c7b75cdd41c7",
+    "bytes": 4960,
+    "modified_at": "2026-12-14T02:07:20+00:00"
+  },
+  {
+    "path": "workflow/traceability.md",
+    "exists": true,
+    "kind": "workflow-data",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "acb498b80df957c1723457c39d07c1b91effecf332884afdc6f929b5e0a36a73",
+    "bytes": 1843,
+    "modified_at": "2026-12-14T01:39:39+00:00"
+  },
+  {
+    "path": "workflow/weeks.json",
+    "exists": true,
+    "kind": "workflow-data",
+    "source": "repository-file",
+    "referenced_by": {
+      "iterations": [
+        "I8"
+      ],
+      "issues": [],
+      "weeks": []
+    },
+    "sha256": "24554c2df6b1da9d3e655029c114437e4723f93d447cd795e995564a1faa199c",
+    "bytes": 17327,
+    "modified_at": "2026-12-14T02:07:20+00:00"
+  }
+]

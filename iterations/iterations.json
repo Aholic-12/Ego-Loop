@@ -1,0 +1,237 @@
+[
+  {
+    "id": "I0",
+    "period": "第 1—3 周",
+    "goal": "最小闭环",
+    "changes": "采集—VPS—Web、request_id 命令状态机、按键与实体反馈",
+    "weeks": [
+      1,
+      2,
+      3
+    ],
+    "unit": "U1",
+    "commits": [
+      "e8b3ecc"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      2,
+      7,
+      11
+    ],
+    "evidence_refs": [
+      "evidence/raw/T01.json",
+      "evidence/raw/T08.json"
+    ],
+    "evidence_count": 2,
+    "status": "documented"
+  },
+  {
+    "id": "I1",
+    "period": "第 4—6 周",
+    "goal": "语言与语音",
+    "changes": "受限工具、结构化输出、语音/文字双入口、澄清与取消",
+    "weeks": [
+      4,
+      5,
+      6
+    ],
+    "unit": "U2",
+    "commits": [
+      "37c2404"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      5,
+      6,
+      8
+    ],
+    "evidence_refs": [
+      "evidence/raw/T02.json",
+      "evidence/raw/T04.json",
+      "evidence/raw/T05.json"
+    ],
+    "evidence_count": 3,
+    "status": "documented"
+  },
+  {
+    "id": "I2",
+    "period": "第 7—9 周",
+    "goal": "视觉与主动询问",
+    "changes": "按需取帧、推理纠错、低分拒识、提醒冷却",
+    "weeks": [
+      7,
+      8,
+      9
+    ],
+    "unit": "U3",
+    "commits": [
+      "7a6f3a2",
+      "ff20394",
+      "9bc1522"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      2,
+      11
+    ],
+    "evidence_refs": [
+      "evidence/raw/T03.json",
+      "evidence/raw/T08.json"
+    ],
+    "evidence_count": 2,
+    "status": "documented"
+  },
+  {
+    "id": "I3",
+    "period": "第 10—12 周",
+    "goal": "多源与上下文",
+    "changes": "四层数据、新鲜度、冲突检测、显式偏好与回退",
+    "weeks": [
+      10,
+      11,
+      12
+    ],
+    "unit": "U4",
+    "commits": [
+      "7436d06"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      1,
+      4,
+      10
+    ],
+    "evidence_refs": [
+      "evidence/raw/T06.json",
+      "evidence/raw/T07.json",
+      "evidence/raw/T12.json"
+    ],
+    "evidence_count": 3,
+    "status": "documented"
+  },
+  {
+    "id": "I4",
+    "period": "第 13—15 周",
+    "goal": "端云与异常",
+    "changes": "能力分层、离线队列、补传、去重/TTL/过期",
+    "weeks": [
+      13,
+      14,
+      15
+    ],
+    "unit": "U5",
+    "commits": [
+      "83117ba"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      7
+    ],
+    "evidence_refs": [
+      "evidence/raw/T09.json",
+      "evidence/raw/T10.json",
+      "evidence/raw/T11.json"
+    ],
+    "evidence_count": 3,
+    "status": "documented"
+  },
+  {
+    "id": "I5",
+    "period": "第 16—18 周",
+    "goal": "测试与交付",
+    "changes": "12 项自动化、18 周文档、答辩材料、截图",
+    "weeks": [
+      16,
+      17,
+      18
+    ],
+    "unit": "U6",
+    "commits": [
+      "ad65571"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      3,
+      12
+    ],
+    "evidence_refs": [
+      "evidence/latest.json",
+      "screenshots/console.png",
+      "screenshots/defense.png",
+      "screenshots/docs.png",
+      "screenshots/dossier-cover.png",
+      "screenshots/dossier-docs.png",
+      "screenshots/dossier-evidence.png",
+      "screenshots/dossier-mobile.png",
+      "screenshots/dossier-self.png",
+      "screenshots/dossier-weeks.png",
+      "screenshots/mobile.png",
+      "screenshots/tests.png",
+      "screenshots/weeks.png"
+    ],
+    "evidence_count": 13,
+    "status": "documented"
+  },
+  {
+    "id": "I6",
+    "period": "2026-12-14",
+    "goal": "真实性增强",
+    "changes": "`imgstat-v1` 真实图像质量门控、host 实时遥测、CI、自检脚本、真机指南",
+    "weeks": [],
+    "unit": null,
+    "commits": [
+      "ff20394",
+      "9bc1522"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      13
+    ],
+    "evidence_refs": [
+      "evidence/real-vision.json"
+    ],
+    "evidence_count": 1,
+    "status": "documented"
+  },
+  {
+    "id": "I7",
+    "period": "2026-12-14",
+    "goal": "品牌与视觉",
+    "changes": "更名 Ego Loop、控制台 V2 视觉层、快捷提问、网页上传真实图像",
+    "weeks": [],
+    "unit": null,
+    "commits": [
+      "ff20394",
+      "7a6f3a2"
+    ],
+    "related_issue_ids_by_shared_evidence": [
+      3
+    ],
+    "evidence_refs": [
+      "screenshots/console.png"
+    ],
+    "evidence_count": 1,
+    "status": "documented"
+  },
+  {
+    "id": "I8",
+    "period": "2026-12-14",
+    "goal": "作业化重排",
+    "changes": "新增作业档案页（纸张排版）、原控制台独立为运行台、`workflow/` 18 周工作流与 `/api/workflow` 接口",
+    "weeks": [],
+    "unit": null,
+    "commits": [
+      "6ea454f"
+    ],
+    "related_issue_ids_by_shared_evidence": [],
+    "evidence_refs": [
+      "/api/workflow",
+      "screenshots/dossier-cover.png",
+      "screenshots/dossier-docs.png",
+      "screenshots/dossier-evidence.png",
+      "screenshots/dossier-mobile.png",
+      "screenshots/dossier-self.png",
+      "screenshots/dossier-weeks.png",
+      "workflow/README.md",
+      "workflow/checklist.md",
+      "workflow/traceability.md",
+      "workflow/weeks.json"
+    ],
+    "evidence_count": 11,
+    "status": "documented"
+  }
+]
