@@ -2,7 +2,7 @@
   "id": "T10",
   "title": "恢复后补传保留原时间并报告缺失",
   "status": "pass",
-  "at": "2026-12-14T01:09:04.362Z",
+  "at": "2026-12-14T01:31:11.387Z",
   "detail": "离线缓存 9 条 → 恢复补传 9 条；补传记录保留原始 captured_at，received_at 晚于采集时间 0s；缺失区间由 <code>/api/gaps</code> 报告 1 段。",
   "evidence": "evidence/raw/T10.json",
   "facts": {
@@ -10,5 +10,5 @@
     "flushed": 9,
     "gaps": 1
   },
-  "duration_ms": 722
+  "duration_ms": 721
 }

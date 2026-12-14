@@ -208,6 +208,7 @@ export function analyzeImage(buffer) {
   // 深色 UI 也可能有大量暗像素，因此遮挡必须同时缺少边缘与纹理才成立
   const occluded =
     darkBlockRatio > 0.8 ||
+    (darkRatio > 0.65 && darkBlockRatio > 0.55 && entropy < 2.4) ||
     (darkRatio > 0.65 && edgeDensity < 0.025 && entropy < 2.2);
   if (occluded) {
     label = 'occluded';

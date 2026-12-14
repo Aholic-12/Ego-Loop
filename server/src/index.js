@@ -124,7 +124,7 @@ const route = (method, pattern, handler) => routes.push({ method, pattern, handl
 route('GET', /^\/api\/health$/, () => ({
   ok: true,
   service: 'egolink-server',
-  version: '1.5.0',
+  version: '1.6.0',
   rules_version: RULES_VERSION,
   vision_model: VISION_ENDPOINT ? MODEL_VERSION : 'stub-v0（链路）+ imgstat-v1（真实图像门控）',
   vision_endpoint: VISION_ENDPOINT ? 'configured' : 'stub',

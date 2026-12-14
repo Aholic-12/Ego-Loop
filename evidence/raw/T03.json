@@ -2,12 +2,12 @@
   "id": "T03",
   "title": "视觉识别—反馈闭环，错误结果可纠正",
   "status": "pass",
-  "at": "2026-12-14T01:09:03.786Z",
-  "detail": "取帧 <code>obs_kdev01_123d2b37</code> → 推理 有人 (0.832, stub_simulated) → 纠正为「有人」，原始结论保留、状态置 corrected。当前模型为 stub-v0（未接入真实模型），接入真实模型只需配置 VISION_ENDPOINT。",
+  "at": "2026-12-14T01:31:10.830Z",
+  "detail": "取帧 <code>obs_kdev01_f2fcfa8f</code> → 推理 有人 (0.863, stub_simulated) → 纠正为「有人」，原始结论保留、状态置 corrected。当前模型为 stub-v0（未接入真实模型），接入真实模型只需配置 VISION_ENDPOINT。",
   "evidence": "evidence/raw/T03.json",
   "facts": {
     "log_id": 1,
     "band": "accept"
   },
-  "duration_ms": 30
+  "duration_ms": 29
 }

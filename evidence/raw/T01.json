@@ -2,14 +2,14 @@
   "id": "T01",
   "title": "真实采集上行 · 远程重新采集 · 断电超时",
   "status": "pass",
-  "at": "2026-12-14T01:09:01.792Z",
-  "detail": "上行 3 条一致；<code>req_261214010901_e6f77c</code> 关联到新观测 <code>obs_kdev01_cbb534a7</code>；超时命令 <code>req_261214010901_123a91</code> 置为 expired 且无完成时间。",
+  "at": "2026-12-14T01:31:08.835Z",
+  "detail": "上行 3 条一致；<code>req_261214013108_8ae53a</code> 关联到新观测 <code>obs_kdev01_7d92b937</code>；超时命令 <code>req_261214013108_c475a4</code> 置为 expired 且无完成时间。",
   "evidence": "evidence/raw/T01.json",
   "facts": {
-    "rid": "req_261214010901_e6f77c",
-    "sid": "req_261214010901_123a91",
+    "rid": "req_261214013108_8ae53a",
+    "sid": "req_261214013108_c475a4",
     "uplink": 3,
-    "linked_obs": "obs_kdev01_cbb534a7"
+    "linked_obs": "obs_kdev01_7d92b937"
   },
-  "duration_ms": 1901
+  "duration_ms": 1903
 }

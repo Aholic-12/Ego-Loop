@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Ego Link 控制台前端
+   Ego Loop 控制台前端
    原则：页面只呈现服务端返回的原始状态，不在前端「修饰」数据，
         避免出现「页面好看但证据对不上」的情况。
    ══════════════════════════════════════════════════════════════ */
@@ -453,7 +453,7 @@ function renderActions(s) {
     };
     return b;
   };
-  box.append(mk('capture_snapshot'), mk('read_sensors'), mk('set_led'), mk('beep'), mk('stop_all'));
+  box.append(mk('capture_snapshot'), mk('read_sensors'), mk('set_led'), mk('beep'), mk('stop_all', 'wide'));
 
   const offline = el('button', 'act wide danger', '离线/恢复演练<small>断网 → 本地缓存 → 补传</small>');
   let isOffline = false;
@@ -472,6 +472,40 @@ function renderActions(s) {
     refresh();
   };
   box.append(remind);
+
+  // 真实图像质量门控：上传 PNG → imgstat-v1，不依赖摄像头
+  const analyze = el('button', 'act wide', '分析真实图像<small>PNG → 画面可用性 / 遮挡</small>');
+  analyze.style.gridColumn = '1 / -1';
+  const file = document.createElement('input');
+  file.type = 'file';
+  file.accept = 'image/png';
+  file.style.display = 'none';
+  analyze.onclick = () => file.click();
+  file.onchange = async () => {
+    const f = file.files && file.files[0];
+    if (!f) return;
+    if (f.size > 8 * 1024 * 1024) {
+      toast('图片超过 8MB，请先压缩');
+      file.value = '';
+      return;
+    }
+    try {
+      const b64 = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result));
+        fr.onerror = reject;
+        fr.readAsDataURL(f);
+      });
+      const r = await api('/api/vision/analyze', { image_base64: b64, note: `Web 上传：${f.name}` });
+      toast(`${r.quality_label_cn} · 质量分 ${r.score}（${r.score_type}）`);
+      refresh();
+    } catch (e) {
+      toast(e.payload?.message || e.message);
+    } finally {
+      file.value = '';
+    }
+  };
+  box.append(analyze, file);
 }
 
 /* ────────────────────────────── 对话 ────────────────────────────── */
@@ -726,6 +760,13 @@ async function refresh() {
   renderFeedback(state);
   renderActions(state);
 }
+
+document.querySelectorAll('#chatSuggest [data-q]').forEach((b) => {
+  b.addEventListener('click', () => {
+    $('#chatInput').value = b.dataset.q;
+    $('#chatForm').requestSubmit();
+  });
+});
 
 refresh();
 setInterval(refresh, 2200);

@@ -1,0 +1,248 @@
+{
+  "run_id": "20261214013108",
+  "started_at": "2026-12-14T01:31:08.666Z",
+  "duration_ms": 5344,
+  "env": {
+    "node": "v22.23.4",
+    "platform": "win32 10.0.26100",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265K"
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "title": "真实采集上行 · 远程重新采集 · 断电超时",
+      "status": "pass",
+      "at": "2026-12-14T01:31:08.835Z",
+      "detail": "上行 3 条一致；<code>req_261214013108_8ae53a</code> 关联到新观测 <code>obs_kdev01_7d92b937</code>；超时命令 <code>req_261214013108_c475a4</code> 置为 expired 且无完成时间。",
+      "evidence": "evidence/raw/T01.json",
+      "facts": {
+        "rid": "req_261214013108_8ae53a",
+        "sid": "req_261214013108_c475a4",
+        "uplink": 3,
+        "linked_obs": "obs_kdev01_7d92b937"
+      },
+      "duration_ms": 1903
+    },
+    {
+      "id": "T02",
+      "title": "语言/语音驱动已有查询与采集，保留文字入口",
+      "status": "pass",
+      "at": "2026-12-14T01:31:10.740Z",
+      "detail": "语音请求 <code>req_261214013110_12fff3</code> 映射到 capture_snapshot（actor=voice）并完成；文字入口 <code>req_261214013110_8cff8a</code> 同样可用。语音输入来源为浏览器 SpeechRecognition，未接入真实麦克风时该用例以文本模式验证同一链路。",
+      "evidence": "evidence/raw/T02.json",
+      "facts": {
+        "voice_rid": "req_261214013110_12fff3",
+        "text_rid": "req_261214013110_8cff8a"
+      },
+      "duration_ms": 88
+    },
+    {
+      "id": "T03",
+      "title": "视觉识别—反馈闭环，错误结果可纠正",
+      "status": "pass",
+      "at": "2026-12-14T01:31:10.830Z",
+      "detail": "取帧 <code>obs_kdev01_f2fcfa8f</code> → 推理 有人 (0.863, stub_simulated) → 纠正为「有人」，原始结论保留、状态置 corrected。当前模型为 stub-v0（未接入真实模型），接入真实模型只需配置 VISION_ENDPOINT。",
+      "evidence": "evidence/raw/T03.json",
+      "facts": {
+        "log_id": 1,
+        "band": "accept"
+      },
+      "duration_ms": 29
+    },
+    {
+      "id": "T04",
+      "title": "低置信度、异常结构输出与越界请求处理",
+      "status": "pass",
+      "at": "2026-12-14T01:31:10.861Z",
+      "detail": "拒绝 3 类异常输入（bad_source / bad_value / unknown_device）；越界请求 decision=refuse 且不产生命令；白名单外动作返回 400；视觉多轮采样命中 band=accept/clarify，低置信度转澄清或拒识。",
+      "evidence": "evidence/raw/T04.json",
+      "facts": {
+        "bands": [
+          "accept",
+          "clarify"
+        ]
+      },
+      "duration_ms": 161
+    },
+    {
+      "id": "T05",
+      "title": "取消后迟到结果不重新播报、不恢复已取消任务",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.023Z",
+      "detail": "命令 <code>req_261214013111_8059fb</code> 取消后收到迟到回执：suppressed=true、状态保持 cancelled、结果标记 late 且记录 suppressed_by_state，反馈通道新增 0 条（取消后不再打扰）。",
+      "evidence": "evidence/raw/T05.json",
+      "facts": {
+        "rid": "req_261214013111_8059fb",
+        "suppressed": true,
+        "fb_delta": 0
+      },
+      "duration_ms": 260
+    },
+    {
+      "id": "T06",
+      "title": "区分未尝试、失败、成功、陈旧，上次数据不得标为当前成功",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.286Z",
+      "detail": "来源缺失 → <code>synthetic</code> 并写入 origin_not_declared；3 分钟前的观测判为 stale（阈值 60s）；failed 状态 usable=false。页面显示「最后一次有效时间」而非「当前成功」。",
+      "evidence": "evidence/raw/T06.json",
+      "facts": {
+        "light_freshness": "ok",
+        "th_freshness": "failed"
+      },
+      "duration_ms": 23
+    },
+    {
+      "id": "T07",
+      "title": "多源冲突保留最后有效信息并说明不足",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.310Z",
+      "detail": "注入 40→1200→60 lux 三次观测，命中 <code>value_jump</code> 冲突；注入 unsynced 时钟观测命中 <code>clock_unsynced</code>。处理策略为「保留最新有效值并标注波动，不自动判定设备故障」。",
+      "evidence": "evidence/raw/T07.json",
+      "facts": {
+        "conflict_types": [
+          "value_jump",
+          "clock_unsynced",
+          "backfill_mixed",
+          "low_confidence_vision"
+        ]
+      },
+      "duration_ms": 23
+    },
+    {
+      "id": "T08",
+      "title": "主动提醒可忽略/纠正/恢复默认，重复事件不持续打扰",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.335Z",
+      "detail": "首次提醒覆盖 3 个通道（screen/led/buzzer）；1 秒内重复触发被抑制 3 条；偏好写入 → 上下文可见 → 可恢复默认；非法偏好项被拒绝。",
+      "evidence": "evidence/raw/T08.json",
+      "facts": {
+        "channels": [
+          "screen",
+          "led",
+          "buzzer"
+        ],
+        "suppressed": 3
+      },
+      "duration_ms": 33
+    },
+    {
+      "id": "T09",
+      "title": "断网时本地能力运行，联网能力明确不可用",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.370Z",
+      "detail": "断网后设备侧完成本地取帧与分类（<code>run_location=device</code>，结果留在本地队列），服务端观测数保持 31 不变；恢复后补传。能力表明确区分本地可用与联网依赖（共 4 项本地 / 5 项联网）。",
+      "evidence": "evidence/raw/T09.json",
+      "facts": {
+        "local_result": "静止",
+        "queued": 0
+      },
+      "duration_ms": 15
+    },
+    {
+      "id": "T10",
+      "title": "恢复后补传保留原时间并报告缺失",
+      "status": "pass",
+      "at": "2026-12-14T01:31:11.387Z",
+      "detail": "离线缓存 9 条 → 恢复补传 9 条；补传记录保留原始 captured_at，received_at 晚于采集时间 0s；缺失区间由 <code>/api/gaps</code> 报告 1 段。",
+      "evidence": "evidence/raw/T10.json",
+      "facts": {
+        "queued": 9,
+        "flushed": 9,
+        "gaps": 1
+      },
+      "duration_ms": 721
+    },
+    {
+      "id": "T11",
+      "title": "重复去重、旧任务不覆盖新状态、过期命令不执行",
+      "status": "pass",
+      "at": "2026-12-14T01:31:12.110Z",
+      "detail": "幂等键与短窗口双击均合并为同一 request_id；两条采集命令各自独立完成，旧任务不影响新状态；TTL=300ms 的 set_led 在设备侧过期未执行（最终 expired）；重复 record_id 保留原始值 111，未覆盖为 999。",
+      "evidence": "evidence/raw/T11.json",
+      "facts": {
+        "idem": "req_261214013112_d63b03",
+        "expired": "expired"
+      },
+      "duration_ms": 907
+    },
+    {
+      "id": "T12",
+      "title": "关键状态可解释，失败情境可恢复（系统侧验证）",
+      "status": "pass",
+      "at": "2026-12-14T01:31:13.019Z",
+      "detail": "查询回复携带 4 条证据 record_id；超时失败（<code>req_261214013113_7a3b4d</code>）后重试成功（<code>req_261214013113_3ab9d1</code>），任务可恢复；L3 上下文给出 step=idle 与有效期。真人参与者测试记录见《合并测试报告》第 5 节，本用例只验证系统侧可解释与可恢复。",
+      "evidence": "evidence/raw/T12.json",
+      "facts": {
+        "evidence_count": 4,
+        "retry": "req_261214013113_3ab9d1"
+      },
+      "duration_ms": 988
+    }
+  ],
+  "totals": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0,
+    "pass_rate": 1
+  },
+  "metrics": {
+    "window": {
+      "since": null,
+      "until": null,
+      "generated_at": "2026-12-14T01:31:14.009Z"
+    },
+    "commands": {
+      "total": 12,
+      "by_state": {
+        "completed": 8,
+        "expired": 3,
+        "cancelled": 1
+      },
+      "counted_for_success": 11,
+      "success_rate": 0.727,
+      "latency_ms": {
+        "p50": 56,
+        "p95": 98.4,
+        "max": 104,
+        "n": 8
+      },
+      "suppressed_late": 1
+    },
+    "nlu": {
+      "total": 5,
+      "by_decision": {
+        "execute": 4,
+        "refuse": 1
+      },
+      "clarify_rate": 0,
+      "refuse_rate": 0.2
+    },
+    "feedback": {
+      "total": 96,
+      "suppressed": 30,
+      "suppression_rate": 0.313,
+      "by_channel": {
+        "buzzer": 22,
+        "led": 22,
+        "screen": 22
+      },
+      "channel_count": 3
+    },
+    "vision": {
+      "total": 9,
+      "by_band": {
+        "accept": 4,
+        "clarify": 5
+      },
+      "avg_latency_ms": 0
+    },
+    "observations": 50,
+    "backfill": 11,
+    "origins": {
+      "live": 1,
+      "replay": 1,
+      "synthetic": 48
+    }
+  },
+  "server_log_tail": "  设备：egolink-dev-01   视觉模型：stub-v0（未接入真实模型）\n  数据目录：C:\\Users\\user\\WorkBuddy AI\\2026-12-11-10-58-45\\egolink\\evidence\\.tmp-20261214013108\n[error] POST /api/prefs Error: 不支持的偏好项：root_password，允许项为 reminder_enabled, reminder_interval_s, vision_threshold, quiet_hours\n    at setPreference (file:///C:/Users/user/WorkBuddy%20AI/2026-12-11-10-58-45/egolink/server/src/domain/context.js:277:11)\n    at Object.handler (file:///C:/Users/user/WorkBuddy%20AI/2026-12-11-10-58-45/egolink/server/src/index.js:300:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Server.<anonymous> (file:///C:/Users/user/WorkBuddy%20AI/2026-12-11-10-58-45/egolink/server/src/index.js:425:21)\n"
+}

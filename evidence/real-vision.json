@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-14T01:08:05.503Z",
+  "run_at": "2026-12-14T01:29:52.714Z",
   "env": {
     "platform": "win32",
     "base": "http://localhost:8787",
@@ -10,56 +10,56 @@
   "cases": [
     {
       "input": "evidence/frames/screen-live.png",
-      "image_ref": "/frames/obs_real_e115adc4.png",
-      "observation_id": "obs_kdev01_13c9e891",
+      "image_ref": "/frames/obs_real_edce73ba.png",
+      "observation_id": "obs_kdev01_7b948767",
       "label": "usable",
       "quality_label_cn": "画面可用",
-      "score": 0.574,
+      "score": 0.715,
       "score_type": "heuristic_quality",
       "metrics": {
-        "mean_luma": 48.1,
-        "std_luma": 69.9,
-        "dark_ratio": 0.566,
-        "bright_ratio": 0.071,
-        "edge_density": 0.0298,
-        "entropy_bits": 2.27,
-        "dark_block_ratio": 0.391,
-        "flat_block_ratio": 0.281,
-        "colorfulness": 0.024,
-        "p05": 4,
-        "p95": 252
-      },
-      "explain": "画面有足够亮度与纹理，可用于后续识别；质量分 0.574（启发式，非分类概率），可进入后续识别",
-      "latency_ms": 83
-    },
-    {
-      "input": "evidence/frames/screen-occluded.png",
-      "image_ref": "/frames/obs_real_62b76c20.png",
-      "observation_id": "obs_kdev01_4457f76c",
-      "label": "occluded",
-      "quality_label_cn": "画面被遮挡",
-      "score": 0.255,
-      "score_type": "heuristic_quality",
-      "metrics": {
-        "mean_luma": 30.7,
-        "std_luma": 63.9,
-        "dark_ratio": 0.702,
-        "bright_ratio": 0.05,
-        "edge_density": 0.0197,
-        "entropy_bits": 1.87,
-        "dark_block_ratio": 0.672,
-        "flat_block_ratio": 0.375,
-        "colorfulness": 0.02,
+        "mean_luma": 46.5,
+        "std_luma": 64.4,
+        "dark_ratio": 0.474,
+        "bright_ratio": 0.04,
+        "edge_density": 0.0574,
+        "entropy_bits": 3.05,
+        "dark_block_ratio": 0.234,
+        "flat_block_ratio": 0.031,
+        "colorfulness": 0.085,
         "p05": 4,
         "p95": 244
       },
-      "explain": "画面 70% 接近全黑、67% 区块无纹理且边缘稀疏，判定被遮挡；建议重新取帧或清理遮挡后再识别",
-      "latency_ms": 63
+      "explain": "画面有足够亮度与纹理，可用于后续识别；质量分 0.715（启发式，非分类概率），可进入后续识别",
+      "latency_ms": 79
+    },
+    {
+      "input": "evidence/frames/screen-occluded.png",
+      "image_ref": "/frames/obs_real_b10ded3f.png",
+      "observation_id": "obs_kdev01_963c8f26",
+      "label": "occluded",
+      "quality_label_cn": "画面被遮挡",
+      "score": 0.288,
+      "score_type": "heuristic_quality",
+      "metrics": {
+        "mean_luma": 29.8,
+        "std_luma": 63.7,
+        "dark_ratio": 0.745,
+        "bright_ratio": 0.038,
+        "edge_density": 0.0301,
+        "entropy_bits": 1.85,
+        "dark_block_ratio": 0.625,
+        "flat_block_ratio": 0.266,
+        "colorfulness": 0.071,
+        "p05": 4,
+        "p95": 236
+      },
+      "explain": "画面 74% 接近全黑、63% 区块无纹理且边缘稀疏，判定被遮挡；建议重新取帧或清理遮挡后再识别",
+      "latency_ms": 58
     },
     {
       "input": "evidence/frames/photo-live.png",
-      "image_ref": "/frames/obs_real_2b841654.png",
-      "observation_id": "obs_kdev01_06240216",
+      "image_ref": "/frames/obs_real_2b82ef96.png",
+      "observation_id": "obs_kdev01_5a7aeef0",
       "label": "usable",
       "quality_label_cn": "画面可用",
       "score": 0.838,
@@ -78,7 +78,7 @@
         "p95": 196
       },
       "explain": "画面有足够亮度与纹理，可用于后续识别；质量分 0.838（启发式，非分类概率），可进入后续识别",
-      "latency_ms": 37
+      "latency_ms": 23
     }
   ],
   "checks": [
@@ -95,7 +95,7 @@
     {
       "name": "遮挡图质量分低于可用图",
       "pass": true,
-      "actual": "0.255 < 0.574"
+      "actual": "0.288 < 0.715"
     },
     {
       "name": "真实照片被判定可用",
