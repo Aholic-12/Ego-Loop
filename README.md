@@ -63,6 +63,7 @@ bash scripts/verify.sh         # 一条命令自检
 ## 进一步阅读
 
 - 迭代记录与命名说明：`docs/12-迭代记录.md`
+- 响应式预览：`screenshots/mobile.png`（820px 宽度下顶栏分两行、卡片两列）
 - 真机接线、烧录与取证：`docs/10-真机联调与取证指南.md`
 - 真实图像与主机遥测：`docs/11-真实图像与主机遥测说明.md`
 - CI：`.github/workflows/ci.yml`，每次 push 自动跑 T01—T12 并上传 evidence。
