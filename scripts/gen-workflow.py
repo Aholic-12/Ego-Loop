@@ -4,7 +4,6 @@
 状态只按证据标注：done=已有可核对证据；partial=系统侧完成、实物/个人项待补；pending=待现场验收。
 """
 import json
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,18 +149,6 @@ W = [
          note="待课程现场验收；未完成项已在答辩材料中列明"),
 ]
 
-def git_commits():
-    """提交总数从仓库读取，读不到就退回 12（六单元 + 六次补充）。"""
-    try:
-        out = subprocess.run(
-            ["git", "rev-list", "--count", "HEAD"],
-            cwd=str(OUT.parent), capture_output=True, text=True, timeout=10,
-        )
-        return int(out.stdout.strip())
-    except Exception:
-        return 12
-
-
 payload = {
     "project": "Ego Loop",
     "course": "AI交互原型与用户体验设计",
@@ -171,7 +158,6 @@ payload = {
     "teacher": "周兵",
     "hours": {"weeks": 18, "per_week": 4, "theory": 24, "practice": 48, "total": 72},
     "updated_at": "2026-12-14",
-    "commits_total": git_commits(),
     "units": UNITS,
     "weeks": W,
 }

@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -421,12 +422,20 @@ route('GET', /^\/api\/workflow$/, () => {
     (a, w) => ({ th: a.th + (w.th || 0), pr: a.pr + (w.pr || 0) }),
     { th: 0, pr: 0 }
   );
+  // 提交数实时读 git，不写死在 JSON 里，避免每次提交后又过期
+  let commitsTotal = wf.commits_total || 12;
+  try {
+    commitsTotal = Number(execFileSync('git', ['rev-list', '--count', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()) || commitsTotal;
+  } catch {
+    /* 非 git 目录时退回静态值 */
+  }
   return {
     ...wf,
     counts,
     verify_counts: verify,
     total_weeks: (wf.weeks || []).length,
     hours_sum: { ...hours, total: hours.th + hours.pr },
+    commits_total: commitsTotal,
     source: 'workflow/weeks.json',
   };
 });

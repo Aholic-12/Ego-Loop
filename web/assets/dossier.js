@@ -263,12 +263,12 @@ function closeDrawer() {
 function renderStats() {
   const wf = state.wf;
   if (!wf) return;
-  const commits = new Set((wf.weeks || []).map((w) => w.commit).filter(Boolean));
   const sl = $$('#statline .sl b');
   if (sl[0]) sl[0].textContent = String(wf.total_weeks || 18);
   if (sl[1]) sl[1].textContent = String(wf.hours?.total || wf.hours_sum?.total || 72);
   if (sl[2]) sl[2].textContent = String((wf.units || []).length || 6);
-  if (sl[5]) sl[5].textContent = String(wf.commits_total || commits.size || 12);
+  // 单元提交是稳定的 6 次，不随后续小提交变化；完整历史见 git log
+  if (sl[5]) sl[5].textContent = String((wf.units || []).length || 6);
   $('#slDocs').textContent = String((state.docs || []).filter((d) => d.group === 'root').length || 12);
   if (wf.updated_at) $('#metaDate').textContent = wf.updated_at;
 }
