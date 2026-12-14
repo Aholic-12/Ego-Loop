@@ -2,12 +2,12 @@
   "id": "T11",
   "title": "重复去重、旧任务不覆盖新状态、过期命令不执行",
   "status": "pass",
-  "at": "2026-12-14T01:59:21.179Z",
+  "at": "2026-12-14T02:09:35.682Z",
   "detail": "幂等键与短窗口双击均合并为同一 request_id；两条采集命令各自独立完成，旧任务不影响新状态；TTL=300ms 的 set_led 在设备侧过期未执行（最终 expired）；重复 record_id 保留原始值 111，未覆盖为 999。",
   "evidence": "evidence/raw/T11.json",
   "facts": {
-    "idem": "req_261214015921_15bc44",
+    "idem": "req_261214020935_6f1e15",
     "expired": "expired"
   },
-  "duration_ms": 922
+  "duration_ms": 981
 }

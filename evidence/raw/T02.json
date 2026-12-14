@@ -2,12 +2,12 @@
   "id": "T02",
   "title": "语言/语音驱动已有查询与采集，保留文字入口",
   "status": "pass",
-  "at": "2026-12-14T01:59:19.812Z",
-  "detail": "语音请求 <code>req_261214015919_f0fd28</code> 映射到 capture_snapshot（actor=voice）并完成；文字入口 <code>req_261214015919_c955d1</code> 同样可用。语音输入来源为浏览器 SpeechRecognition，未接入真实麦克风时该用例以文本模式验证同一链路。",
+  "at": "2026-12-14T02:09:34.290Z",
+  "detail": "语音请求 <code>req_261214020934_308270</code> 映射到 capture_snapshot（actor=voice）并完成；文字入口 <code>req_261214020934_1da467</code> 同样可用。语音输入来源为浏览器 SpeechRecognition，未接入真实麦克风时该用例以文本模式验证同一链路。",
   "evidence": "evidence/raw/T02.json",
   "facts": {
-    "voice_rid": "req_261214015919_f0fd28",
-    "text_rid": "req_261214015919_c955d1"
+    "voice_rid": "req_261214020934_308270",
+    "text_rid": "req_261214020934_1da467"
   },
-  "duration_ms": 90
+  "duration_ms": 89
 }
