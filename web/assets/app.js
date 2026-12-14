@@ -661,8 +661,8 @@ async function renderDocList() {
   const groups = {};
   for (const d of docIndex) (groups[d.group] ||= []).push(d);
   box.innerHTML = '';
-  const order = ['root', 'weeks'];
-  const label = { root: '交付文档', weeks: '18 周逐周记录' };
+  const order = ['root', 'weeks', 'user-tests'];
+  const label = { root: '交付文档', weeks: '18 周逐周记录', 'user-tests': '用户测试记录' };
   for (const g of order) {
     if (!groups[g]) continue;
     box.append(el('div', 'docgroup', label[g] || g));
