@@ -2,12 +2,12 @@
   "id": "T12",
   "title": "关键状态可解释，失败情境可恢复（系统侧验证）",
   "status": "pass",
-  "at": "2026-12-14T01:31:13.019Z",
-  "detail": "查询回复携带 4 条证据 record_id；超时失败（<code>req_261214013113_7a3b4d</code>）后重试成功（<code>req_261214013113_3ab9d1</code>），任务可恢复；L3 上下文给出 step=idle 与有效期。真人参与者测试记录见《合并测试报告》第 5 节，本用例只验证系统侧可解释与可恢复。",
+  "at": "2026-12-14T01:59:22.103Z",
+  "detail": "查询回复携带 4 条证据 record_id；超时失败（<code>req_261214015922_fd60e5</code>）后重试成功（<code>req_261214015923_1f0605</code>），任务可恢复；L3 上下文给出 step=idle 与有效期。真人参与者测试记录见《合并测试报告》第 5 节，本用例只验证系统侧可解释与可恢复。",
   "evidence": "evidence/raw/T12.json",
   "facts": {
     "evidence_count": 4,
-    "retry": "req_261214013113_3ab9d1"
+    "retry": "req_261214015923_1f0605"
   },
-  "duration_ms": 988
+  "duration_ms": 976
 }

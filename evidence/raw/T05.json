@@ -2,13 +2,13 @@
   "id": "T05",
   "title": "取消后迟到结果不重新播报、不恢复已取消任务",
   "status": "pass",
-  "at": "2026-12-14T01:31:11.023Z",
-  "detail": "命令 <code>req_261214013111_8059fb</code> 取消后收到迟到回执：suppressed=true、状态保持 cancelled、结果标记 late 且记录 suppressed_by_state，反馈通道新增 0 条（取消后不再打扰）。",
+  "at": "2026-12-14T01:59:20.100Z",
+  "detail": "命令 <code>req_261214015920_880d54</code> 取消后收到迟到回执：suppressed=true、状态保持 cancelled、结果标记 late 且记录 suppressed_by_state，反馈通道新增 0 条（取消后不再打扰）。",
   "evidence": "evidence/raw/T05.json",
   "facts": {
-    "rid": "req_261214013111_8059fb",
+    "rid": "req_261214015920_880d54",
     "suppressed": true,
     "fb_delta": 0
   },
-  "duration_ms": 260
+  "duration_ms": 252
 }

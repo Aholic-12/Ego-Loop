@@ -3,204 +3,279 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ego Loop · 知觉闭环控制台</title>
-<link rel="stylesheet" href="/assets/app.css?v=1.6" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%2322d3ee' stroke-width='2.5'/><circle cx='16' cy='16' r='4' fill='%2322d3ee'/></svg>" />
+<title>知觉闭环 · 期末考核作业档案 | AI 交互原型与用户体验设计 V2.1</title>
+<meta name="description" content="《AI 交互原型与用户体验设计》V2.1 期末考核作业：18 周工作流、证据链、交付文档与自评。" />
+<link rel="stylesheet" href="/assets/dossier.css?v=1.0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fffdf8'/><rect x='6' y='6' width='20' height='20' rx='3' fill='none' stroke='%23b03a2e' stroke-width='2'/><path d='M11 16h10M16 11v10' stroke='%23b03a2e' stroke-width='2'/></svg>" />
 </head>
 <body>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 44 44" fill="none">
-        <circle cx="22" cy="22" r="16.5" stroke="url(#lg1)" stroke-width="1.6" opacity=".9"/>
-        <circle cx="22" cy="22" r="10.5" stroke="url(#lg2)" stroke-width="1.2" opacity=".55" stroke-dasharray="3 4"/>
-        <circle cx="22" cy="22" r="4" fill="url(#lg1)"/>
-        <defs>
-          <linearGradient id="lg1" x1="5" y1="5" x2="39" y2="39">
-            <stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/>
-          </linearGradient>
-          <linearGradient id="lg2" x1="10" y1="34" x2="34" y2="10">
-            <stop stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/>
-          </linearGradient>
-        </defs>
-      </svg>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<nav class="toc" id="toc">
+  <div class="toc-inner">
+    <a class="toc-brand" href="#top">
+      <span class="toc-mark" aria-hidden="true"></span>
+      <span>期末考核作业</span>
+    </a>
+    <div class="toc-links" id="tocLinks">
+      <a href="#s01" data-sec="s01">01 要求对照</a>
+      <a href="#s02" data-sec="s02">02 18 周工作流</a>
+      <a href="#s03" data-sec="s03">03 证据链</a>
+      <a href="#s04" data-sec="s04">04 交付文档</a>
+      <a href="#s05" data-sec="s05">05 自评与不足</a>
     </div>
-    <div class="brand-text">
-      <h1>EGO <span>LOOP</span></h1>
-      <p>知觉闭环 · 端云协同交互原型</p>
+    <div class="toc-tools">
+      <a class="tbtn" href="/console.html">运行台 ↗</a>
+      <button class="tbtn" type="button" id="btnPrint">打印 / 存 PDF</button>
     </div>
   </div>
+</nav>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-view="console">控制台</button>
-    <button class="tab" data-view="weeks">18 周任务</button>
-    <button class="tab" data-view="tests">测试证据</button>
-    <button class="tab" data-view="docs">交付文档</button>
-    <button class="tab" data-view="defense">答辩自评</button>
-  </nav>
+<main class="sheet" id="top">
 
-  <div class="topmeta">
-    <div class="pill" id="devicePill">
-      <i class="dot"></i><span id="deviceName">设备</span>
-      <em id="deviceState">连接中</em>
+  <!-- ═════════════════════ 封面 ═════════════════════ -->
+  <header class="cover">
+    <div class="cover-kicker">
+      <span>期末考核作业</span>
+      <span class="dot">·</span>
+      <span>《AI 交互原型与用户体验设计》V2.1</span>
+      <span class="dot">·</span>
+      <span>2026—2027 学年第一学期</span>
     </div>
-    <div class="clock" id="clock">--:--:--</div>
-  </div>
-</header>
 
-<main>
-<!-- ══════════════════════════ 控制台 ══════════════════════════ -->
-<section class="view active" id="view-console">
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><i></i> AI INTERACTION PROTOTYPE · V1.6</div>
-      <h2>让每一次感知<br/><em>都有回响</em></h2>
-      <p>从板端采集、VPS 决策到实体反馈，一条可追踪、可取消、可恢复的即时交互闭环。</p>
-      <div class="hero-chips">
-        <span>感知</span><b>→</b><span>理解</span><b>→</b><span>决策</span><b>→</b><span>反馈</span>
+    <h1>知觉闭环</h1>
+    <p class="cover-sub">面向开发板的多模态交互原型：一条可追踪、可取消、可恢复的端云链路，<br class="br-pc" />以及 18 周逐周留痕的过程档案。</p>
+
+    <div class="cover-grid">
+      <div class="cover-abs">
+        <p>本作业以 ESP32-S3 开发板为感知与反馈终端，把「感知 → 理解 → 决策 → 反馈」做成一条每个环节都能被外部核对的闭环：板端采集光照、温湿度与惯性数据，服务端以 request_id 管理每一条指令的状态迁移，浏览器端把观测年龄、数据来源、命令阶段和实体反馈同时摊开。</p>
+        <p>过程部分按课程 18 周任务逐周记录。每周固定留下六类痕迹：课程任务、实现文件、可核对证据、测试结果、问题与修复、提交哈希。全部落在仓库的 <code>workflow/</code>、<code>docs/weeks/</code> 与 <code>evidence/</code> 中，页面直接读取这些文件，不做二次加工。</p>
       </div>
+
+      <aside class="cover-card">
+        <div class="seal" aria-hidden="true"><span>周</span><span>兵</span></div>
+        <dl class="meta">
+          <div><dt>课程</dt><dd>AI 交互原型与用户体验设计</dd></div>
+          <div><dt>课程版本</dt><dd>V2.1（18 周 / 72 学时）</dd></div>
+          <div><dt>学时构成</dt><dd>理论 24 · 实践 48</dd></div>
+          <div><dt>姓名</dt><dd>周兵</dd></div>
+          <div><dt>学号</dt><dd class="pending">待填</dd></div>
+          <div><dt>提交日期</dt><dd id="metaDate">—</dd></div>
+          <div><dt>仓库</dt><dd><a href="https://github.com/Aholic-12/Ego-Loop" target="_blank" rel="noopener">Aholic-12 / Ego-Loop</a></dd></div>
+        </dl>
+      </aside>
     </div>
-    <div class="hero-orbit" aria-hidden="true">
-      <div class="orbit o1"><i></i></div>
-      <div class="orbit o2"><i></i></div>
-      <div class="orbit o3"><i></i></div>
-      <div class="orbit-core"><span>LIVE</span><em>closed loop</em></div>
+
+    <div class="statline" id="statline">
+      <div class="sl"><b>18</b><span>周任务</span></div>
+      <div class="sl"><b>72</b><span>总学时</span></div>
+      <div class="sl"><b>6</b><span>单元增量</span></div>
+      <div class="sl"><b id="slTests">12</b><span>自动化用例</span></div>
+      <div class="sl"><b id="slDocs">12</b><span>交付文档</span></div>
+      <div class="sl"><b id="slCommits">12</b><span>提交记录</span></div>
+    </div>
+  </header>
+
+  <!-- ═════════════════════ 01 要求对照 ═════════════════════ -->
+  <section class="sec" id="s01">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>课程要求与本作业的对应</h2>
+      <span class="sec-note">六个单元 → 六次可合并的增量</span>
+    </div>
+
+    <p class="lead">课程按 U1—U6 六个单元推进，每周一张任务卡。本作业没有把单元做成六个孤立 demo，而是同一条链路上的六层加固：先让数据真实可查，再让指令可追踪，再让反馈落到实体，最后让异常有交代。</p>
+
+    <div class="table-wrap">
+      <table class="tbl tbl-units">
+        <thead>
+          <tr><th class="w-no">单元</th><th>课程核心要求</th><th>本作业的实现</th><th class="w-ev">证据位置</th></tr>
+        </thead>
+        <tbody id="unitRows">
+          <tr><td colspan="4" class="muted">读取 workflow/weeks.json …</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-block">
+      <h3>一条链路，四层数据</h3>
+      <p>原始观测（L1）只记录设备报了什么；观测状态（L2）补上单位、来源、采集时间与新鲜度；交互上下文（L3）判断多源是否冲突、视觉是否可信；决策反馈（L4）才决定播报、追问还是保持安静。页面把四层并排显示，是为了让「传感器读数不等于当前状态」这件事可被看见，而不是写在文档里。</p>
     </div>
   </section>
-  <div class="statrow" id="statrow"></div>
 
-  <div class="grid">
-    <!-- 传感矩阵 -->
-    <article class="card span-5">
-      <div class="card-head">
-        <h2>传感矩阵 <small>传感器观测 ≠ 当前状态</small></h2>
-        <div class="card-tools"><span class="tag" id="originTag">source: synthetic</span></div>
+  <!-- ═════════════════════ 02 18 周工作流 ═════════════════════ -->
+  <section class="sec" id="s02">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>18 周工作流</h2>
+      <span class="sec-note">任务卡 → 改动 → 证据 → 测试 → 修复 → 提交</span>
+    </div>
+
+    <p class="lead">每一周都走同一条流水线，因此每周的记录结构一致、可以被逐项抽查。点击任意一周展开当周的任务清单、交付文件、证据与提交哈希。</p>
+
+    <ol class="flow" aria-label="每周工作流六步">
+      <li><b>1</b><span>课程任务卡</span><em>docs/weeks/wNN.md</em></li>
+      <li><b>2</b><span>实现改动</span><em>列出具体文件</em></li>
+      <li><b>3</b><span>可核对证据</span><em>JSON / 截图 / 日志</em></li>
+      <li><b>4</b><span>测试记录</span><em>T01—T12</em></li>
+      <li><b>5</b><span>问题与修复</span><em>四列对照</em></li>
+      <li><b>6</b><span>提交哈希</span><em>git commit</em></li>
+    </ol>
+
+    <div class="wk-toolbar">
+      <div class="chips" id="wkChips">
+        <button class="chip on" data-f="all">全部 <b>18</b></button>
+        <button class="chip" data-f="done">已完成 <b>13</b></button>
+        <button class="chip" data-f="partial">待补验 <b>2</b></button>
+        <button class="chip" data-f="pending">待现场 <b>1</b></button>
       </div>
-      <div class="sensors" id="sensors"></div>
-      <div class="conflicts" id="conflicts"></div>
-      <div class="spark" id="spark"></div>
-    </article>
-
-    <!-- 任务与时间轴 -->
-    <article class="card span-4">
-      <div class="card-head">
-        <h2>任务队列 <small>request_id 全生命周期</small></h2>
-        <div class="card-tools"><button class="ghost" id="btnRefresh">刷新</button></div>
-      </div>
-      <div class="tasklist" id="tasks"></div>
-    </article>
-
-    <!-- 视觉 -->
-    <article class="card span-3">
-      <div class="card-head"><h2>视觉推理 <small>质量门控 · 模型推理</small></h2></div>
-      <div class="vision" id="vision">
-        <div class="frame empty">尚未取帧</div>
-      </div>
-    </article>
-
-    <!-- 三层数据 -->
-    <article class="card span-5">
-      <div class="card-head">
-        <h2>三层数据 <small>L1 原始 → L2 派生 → L3 上下文</small></h2>
-        <div class="card-tools"><span class="tag" id="rulesTag">rules</span></div>
-      </div>
-      <div class="layers" id="layers"></div>
-    </article>
-
-    <!-- 观测流 -->
-    <article class="card span-4">
-      <div class="card-head"><h2>观测流 <small>按采集时间排序</small></h2></div>
-      <div class="obsflow" id="obsflow"></div>
-    </article>
-
-    <!-- 反馈通道 -->
-    <article class="card span-3">
-      <div class="card-head"><h2>反馈通道 <small>多通道 · 去重抑制</small></h2></div>
-      <div class="feedback" id="feedback"></div>
-    </article>
-  </div>
-
-  <!-- 操作台 -->
-  <article class="card dock">
-    <div class="card-head">
-      <h2>操作台 <small>受限工具 · 白名单执行</small></h2>
-      <div class="card-tools">
-        <label class="switch"><input type="checkbox" id="netToggle" checked /><span></span>网络</label>
+      <div class="wk-search">
+        <input id="wkQ" type="search" placeholder="搜索周次 / 任务 / 文件" autocomplete="off" />
+        <button class="tbtn sm" type="button" id="btnExpand">展开全部</button>
       </div>
     </div>
-    <div class="dock-body">
-      <div class="actions" id="actions"></div>
-      <div class="chat">
-        <div class="chat-log" id="chatlog"></div>
-        <div class="chat-suggest" id="chatSuggest">
-          <button type="button" data-q="现在光线怎么样">现在光线怎么样</button>
-          <button type="button" data-q="拍一张看看">拍一张看看</button>
-          <button type="button" data-q="停止">停止当前任务</button>
-          <button type="button" data-q="帮我打开门锁">越界请求会怎样</button>
-        </div>
-        <form class="chat-form" id="chatForm">
-          <input id="chatInput" placeholder="试试：现在光线怎么样 / 拍一张看看 / 停止 / 帮我打开门锁" autocomplete="off" />
-          <button type="submit">发送</button>
-          <button type="button" class="ghost" id="btnVoice">语音</button>
-        </form>
-        <div class="hint" id="nluHint">自然语言层只映射到白名单工具；置信度不足会先澄清。</div>
+
+    <div class="progress" id="wkProgress" aria-hidden="true"></div>
+
+    <div class="units" id="wkUnits">
+      <div class="muted pad">正在读取 workflow/weeks.json …</div>
+    </div>
+
+    <p class="foot-note">状态口径：<b>已完成</b> = 已有可核对证据；<b>待补验</b> = 系统侧完成、实物或个人项目项待补；<b>待现场</b> = 需课程现场验收。状态由 <code>workflow/weeks.json</code> 定义，页面不另行美化。</p>
+  </section>
+
+  <!-- ═════════════════════ 03 证据链 ═════════════════════ -->
+  <section class="sec" id="s03">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>证据链</h2>
+      <span class="sec-note">页面读取原始记录，不转述</span>
+    </div>
+
+    <p class="lead">下面的数字来自最近一次实际运行：测试由 <code>server/test/run-tests.mjs</code> 在独立端口 8799 上执行，原始 JSON 落盘 <code>evidence/</code>，本页通过接口读取，未手工填写。</p>
+
+    <div class="evline" id="evStats">
+      <div class="ev"><span>通过</span><b>—</b><em>读取中</em></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl tbl-tests">
+        <thead>
+          <tr><th class="w-id">用例</th><th>验证的行为</th><th class="w-res">结果</th><th class="w-raw">原始记录</th></tr>
+        </thead>
+        <tbody id="testRows">
+          <tr><td colspan="4" class="muted">读取 evidence/latest.json …</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols3">
+      <article class="mini">
+        <h3>真实图像门控</h3>
+        <p>上传真实 PNG 后，服务端用自实现的解码器（zlib inflate + 五种 filter）计算亮度、边缘密度、8×8 暗块比例与直方图熵，输出可用性判定。真实截图、遮挡对照图与真实照片共 6 项断言全部通过，记录在 <code>evidence/real-vision.json</code>。</p>
+        <span class="mini-tag">imgstat-v1 · 非模型推理</span>
+      </article>
+      <article class="mini">
+        <h3>主机遥测</h3>
+        <p>主机负载不是模拟值：<code>scripts/host-agent.mjs</code> 读取真实 CPU 与内存占用并上行，页面上的「主机负载」带采集时间与来源标记 <code>host</code>。</p>
+        <span class="mini-tag">host · live</span>
+      </article>
+      <article class="mini warn">
+        <h3>未取证的三项</h3>
+        <p>板端实物尚未烧录联调；视觉推理端点为 stub 链路；真人用户测试为同伴小样本、模板保留空项。这三项在页面与文档中均标为待补，不写成通过。</p>
+        <span class="mini-tag">如实标注 · 不虚构</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════════════ 04 交付文档 ═════════════════════ -->
+  <section class="sec" id="s04">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>交付文档</h2>
+      <span class="sec-note" id="docCount">—</span>
+    </div>
+
+    <p class="lead">文档分三组：交付文档（部署、接口、测试、安全边界、迭代记录、答辩自评）、18 周逐周记录、用户测试记录。点击条目在本页阅读，也可直接跳转仓库原文。</p>
+
+    <div class="docgrid" id="docGrid">
+      <div class="muted pad">读取 docs/ …</div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════ 05 自评 ═════════════════════ -->
+  <section class="sec" id="s05">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>自评与不足</h2>
+      <span class="sec-note">按量规逐项给出依据与扣分风险</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl tbl-grade">
+        <thead>
+          <tr><th class="w-dim">维度</th><th class="w-g">自评</th><th>依据</th><th>扣分风险</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>P1 基础闭环与语言 / 语音</td><td><span class="g good">良好</span></td><td>命令四阶段闭环、NLU 受限工具、文字与语音双入口、取消与澄清均有记录</td><td>真实麦克风未取证</td></tr>
+          <tr><td>P2 视觉与多源交互</td><td><span class="g good">良好</span></td><td>取帧、推理、纠错、四层上下文、冲突检测与追问</td><td>真实视觉模型未接入</td></tr>
+          <tr><td>P3 协同联调与异常恢复</td><td><span class="g good">良好</span></td><td>能力表、离线补传、去重 / TTL / 取消优先级</td><td>实物板端未烧录</td></tr>
+          <tr><td>P4 测试、迭代与工程记录</td><td><span class="g top">优秀</span></td><td>12/12 自动化用例、原始 JSON 落盘、问题—证据—修改—回归对照</td><td>用户样本未现场填写</td></tr>
+          <tr><td>O1 最终可运行原型</td><td><span class="g good">良好</span></td><td>同版本本机可复现，页面可直接演示五类场景</td><td>依赖现场网络与设备代理</td></tr>
+          <tr><td>O2 报告与个人迁移</td><td><span class="g good">良好</span></td><td>合并报告、贡献索引、可迁移模块明确</td><td>个人项目截图待补</td></tr>
+          <tr><td>C1 个人解释与修改</td><td><span class="g good">良好</span></td><td>讲稿、追问表、关键逻辑可现场修改并复测</td><td>需现场操作验证</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="selfbox">
+      <div class="self-score">
+        <b>82</b><span>/ 100</span>
+        <em>良好上限 · 自评</em>
+      </div>
+      <div class="self-text">
+        <h3>为什么是 82 而不是更高</h3>
+        <p>扣分集中在「真实世界取证」：板端实物未烧录、视觉走的是链路 stub、用户测试只有同伴小样本。这三项都可以补，但在补齐之前把它们写成通过，等于用文档替代实验。自评保留这个缺口，是为了让老师的抽查有落点。</p>
+        <h3>如果继续做，先补哪三件</h3>
+        <p>① 板端烧录并录一段串口 + 实体反馈视频；② 接入一个真实视觉端点，替换 stub 并保留 imgstat-v1 门控；③ 找 2 位非本专业同学做两轮任务测试，填满 <code>docs/user-tests/</code> 模板。</p>
       </div>
     </div>
-  </article>
-</section>
+  </section>
 
-<!-- ══════════════════════════ 18 周 ══════════════════════════ -->
-<section class="view" id="view-weeks">
-  <div class="page-head">
-    <h2>18 周任务与交付证据</h2>
-    <p>按六个单元推进，每个单元形成一次合并增量；每周的成果、证据与遗留问题均可回溯到仓库文件。</p>
-  </div>
-  <div class="units" id="units"></div>
-</section>
-
-<!-- ══════════════════════════ 测试 ══════════════════════════ -->
-<section class="view" id="view-tests">
-  <div class="page-head">
-    <h2>T01—T12 核心测试用例</h2>
-    <p>由 <code>server/test/run-tests.mjs</code> 实际执行产生，原始记录写入 <code>evidence/</code>，页面直接读取，不做二次加工。</p>
-  </div>
-  <div class="testbar" id="testbar"></div>
-  <div class="tests" id="tests"></div>
-</section>
-
-<!-- ══════════════════════════ 文档 ══════════════════════════ -->
-<section class="view" id="view-docs">
-  <div class="docs-layout">
-    <aside class="doclist" id="doclist"></aside>
-    <article class="docbody" id="docbody"><p class="muted">选择左侧文档查看。</p></article>
-  </div>
-</section>
-
-<!-- ══════════════════════════ 答辩 ══════════════════════════ -->
-<section class="view" id="view-defense">
-  <div class="page-head">
-    <h2>答辩与自评</h2>
-    <p>评分项 → 证据位置 → 自评结论。对应课程量规的五个维度。</p>
-  </div>
-  <div id="defenseBody" class="docbody"></div>
-</section>
+  <footer class="foot">
+    <div class="foot-l">
+      <b>知觉闭环 · 期末考核作业</b>
+      <span>AI 交互原型与用户体验设计 V2.1 · 周兵</span>
+    </div>
+    <div class="foot-r">
+      <span>本页数据源：<code>workflow/weeks.json</code> · <code>evidence/latest.json</code> · <code>docs/</code></span>
+      <span class="sep">|</span>
+      <a href="https://github.com/Aholic-12/Ego-Loop" target="_blank" rel="noopener">GitHub 仓库</a>
+      <span class="sep">|</span>
+      <a href="/console.html">运行台</a>
+    </div>
+  </footer>
 </main>
 
-<footer class="site-foot">
-  <div><strong>EGO LOOP</strong><span>知觉闭环 · 端云协同交互原型</span></div>
-  <div class="foot-meta">
-    <span>AI 交互原型与用户体验设计 · 18 周</span>
-    <span class="sep">/</span>
-    <span>周兵</span>
-    <span class="sep">/</span>
-    <a href="/api/health" target="_blank" rel="noopener">API health</a>
-  </div>
-</footer>
+<!-- 文档抽屉 -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker" id="drawerKicker">docs/</span>
+        <h3 id="drawerTitle">文档</h3>
+      </div>
+      <div class="drawer-tools">
+        <a class="tbtn sm" id="drawerRaw" href="#" target="_blank" rel="noopener">仓库原文 ↗</a>
+        <button class="tbtn sm" type="button" data-close>关闭</button>
+      </div>
+    </div>
+    <article class="docbody" id="drawerBody"></article>
+  </aside>
+</div>
 
-<div class="toast" id="toast"></div>
-<script src="/assets/app.js?v=1.6"></script>
+<script src="/assets/dossier.js?v=1.0"></script>
 </body>
 </html>

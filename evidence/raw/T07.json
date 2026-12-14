@@ -2,7 +2,7 @@
   "id": "T07",
   "title": "多源冲突保留最后有效信息并说明不足",
   "status": "pass",
-  "at": "2026-12-14T01:31:11.310Z",
+  "at": "2026-12-14T01:59:20.381Z",
   "detail": "注入 40→1200→60 lux 三次观测，命中 <code>value_jump</code> 冲突；注入 unsynced 时钟观测命中 <code>clock_unsynced</code>。处理策略为「保留最新有效值并标注波动，不自动判定设备故障」。",
   "evidence": "evidence/raw/T07.json",
   "facts": {
@@ -13,5 +13,5 @@
       "low_confidence_vision"
     ]
   },
-  "duration_ms": 23
+  "duration_ms": 24
 }

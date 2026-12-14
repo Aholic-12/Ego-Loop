@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ego Loop · 交互原型运行台</title>
+<link rel="stylesheet" href="/assets/app.css?v=1.7" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%2322d3ee' stroke-width='2.5'/><circle cx='16' cy='16' r='4' fill='%2322d3ee'/></svg>" />
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="16.5" stroke="url(#lg1)" stroke-width="1.6" opacity=".9"/>
+        <circle cx="22" cy="22" r="10.5" stroke="url(#lg2)" stroke-width="1.2" opacity=".55" stroke-dasharray="3 4"/>
+        <circle cx="22" cy="22" r="4" fill="url(#lg1)"/>
+        <defs>
+          <linearGradient id="lg1" x1="5" y1="5" x2="39" y2="39">
+            <stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="10" y1="34" x2="34" y2="10">
+            <stop stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>EGO <span>LOOP</span></h1>
+      <p>知觉闭环 · 端云协同交互原型</p>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="console">控制台</button>
+    <button class="tab" data-view="weeks">18 周任务</button>
+    <button class="tab" data-view="tests">测试证据</button>
+    <button class="tab" data-view="docs">交付文档</button>
+    <button class="tab" data-view="defense">答辩自评</button>
+  </nav>
+
+  <div class="topmeta">
+    <a class="back-dossier" href="/">← 作业总览</a>
+    <div class="pill" id="devicePill">
+      <i class="dot"></i><span id="deviceName">设备</span>
+      <em id="deviceState">连接中</em>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<main>
+<!-- ══════════════════════════ 控制台 ══════════════════════════ -->
+<section class="view active" id="view-console">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> AI INTERACTION PROTOTYPE · V1.7</div>
+      <h2>让每一次感知<br/><em>都有回响</em></h2>
+      <p>从板端采集、VPS 决策到实体反馈，一条可追踪、可取消、可恢复的即时交互闭环。</p>
+      <div class="hero-chips">
+        <span>感知</span><b>→</b><span>理解</span><b>→</b><span>决策</span><b>→</b><span>反馈</span>
+      </div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true">
+      <div class="orbit o1"><i></i></div>
+      <div class="orbit o2"><i></i></div>
+      <div class="orbit o3"><i></i></div>
+      <div class="orbit-core"><span>LIVE</span><em>closed loop</em></div>
+    </div>
+  </section>
+  <div class="statrow" id="statrow"></div>
+
+  <div class="grid">
+    <!-- 传感矩阵 -->
+    <article class="card span-5">
+      <div class="card-head">
+        <h2>传感矩阵 <small>传感器观测 ≠ 当前状态</small></h2>
+        <div class="card-tools"><span class="tag" id="originTag">source: synthetic</span></div>
+      </div>
+      <div class="sensors" id="sensors"></div>
+      <div class="conflicts" id="conflicts"></div>
+      <div class="spark" id="spark"></div>
+    </article>
+
+    <!-- 任务与时间轴 -->
+    <article class="card span-4">
+      <div class="card-head">
+        <h2>任务队列 <small>request_id 全生命周期</small></h2>
+        <div class="card-tools"><button class="ghost" id="btnRefresh">刷新</button></div>
+      </div>
+      <div class="tasklist" id="tasks"></div>
+    </article>
+
+    <!-- 视觉 -->
+    <article class="card span-3">
+      <div class="card-head"><h2>视觉推理 <small>质量门控 · 模型推理</small></h2></div>
+      <div class="vision" id="vision">
+        <div class="frame empty">尚未取帧</div>
+      </div>
+    </article>
+
+    <!-- 三层数据 -->
+    <article class="card span-5">
+      <div class="card-head">
+        <h2>三层数据 <small>L1 原始 → L2 派生 → L3 上下文</small></h2>
+        <div class="card-tools"><span class="tag" id="rulesTag">rules</span></div>
+      </div>
+      <div class="layers" id="layers"></div>
+    </article>
+
+    <!-- 观测流 -->
+    <article class="card span-4">
+      <div class="card-head"><h2>观测流 <small>按采集时间排序</small></h2></div>
+      <div class="obsflow" id="obsflow"></div>
+    </article>
+
+    <!-- 反馈通道 -->
+    <article class="card span-3">
+      <div class="card-head"><h2>反馈通道 <small>多通道 · 去重抑制</small></h2></div>
+      <div class="feedback" id="feedback"></div>
+    </article>
+  </div>
+
+  <!-- 操作台 -->
+  <article class="card dock">
+    <div class="card-head">
+      <h2>操作台 <small>受限工具 · 白名单执行</small></h2>
+      <div class="card-tools">
+        <label class="switch"><input type="checkbox" id="netToggle" checked /><span></span>网络</label>
+      </div>
+    </div>
+    <div class="dock-body">
+      <div class="actions" id="actions"></div>
+      <div class="chat">
+        <div class="chat-log" id="chatlog"></div>
+        <div class="chat-suggest" id="chatSuggest">
+          <button type="button" data-q="现在光线怎么样">现在光线怎么样</button>
+          <button type="button" data-q="拍一张看看">拍一张看看</button>
+          <button type="button" data-q="停止">停止当前任务</button>
+          <button type="button" data-q="帮我打开门锁">越界请求会怎样</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" placeholder="试试：现在光线怎么样 / 拍一张看看 / 停止 / 帮我打开门锁" autocomplete="off" />
+          <button type="submit">发送</button>
+          <button type="button" class="ghost" id="btnVoice">语音</button>
+        </form>
+        <div class="hint" id="nluHint">自然语言层只映射到白名单工具；置信度不足会先澄清。</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ══════════════════════════ 18 周 ══════════════════════════ -->
+<section class="view" id="view-weeks">
+  <div class="page-head">
+    <h2>18 周任务与交付证据</h2>
+    <p>按六个单元推进，每个单元形成一次合并增量；每周的成果、证据与遗留问题均可回溯到仓库文件。</p>
+  </div>
+  <div class="units" id="units"></div>
+</section>
+
+<!-- ══════════════════════════ 测试 ══════════════════════════ -->
+<section class="view" id="view-tests">
+  <div class="page-head">
+    <h2>T01—T12 核心测试用例</h2>
+    <p>由 <code>server/test/run-tests.mjs</code> 实际执行产生，原始记录写入 <code>evidence/</code>，页面直接读取，不做二次加工。</p>
+  </div>
+  <div class="testbar" id="testbar"></div>
+  <div class="tests" id="tests"></div>
+</section>
+
+<!-- ══════════════════════════ 文档 ══════════════════════════ -->
+<section class="view" id="view-docs">
+  <div class="docs-layout">
+    <aside class="doclist" id="doclist"></aside>
+    <article class="docbody" id="docbody"><p class="muted">选择左侧文档查看。</p></article>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 答辩 ══════════════════════════ -->
+<section class="view" id="view-defense">
+  <div class="page-head">
+    <h2>答辩与自评</h2>
+    <p>评分项 → 证据位置 → 自评结论。对应课程量规的五个维度。</p>
+  </div>
+  <div id="defenseBody" class="docbody"></div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div><strong>EGO LOOP</strong><span>知觉闭环 · 端云协同交互原型</span></div>
+  <div class="foot-meta">
+    <span>AI 交互原型与用户体验设计 · 18 周</span>
+    <span class="sep">/</span>
+    <span>周兵</span>
+    <span class="sep">/</span>
+    <a href="/api/health" target="_blank" rel="noopener">API health</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="/assets/app.js?v=1.7"></script>
+</body>
+</html>

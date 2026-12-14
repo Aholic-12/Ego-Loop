@@ -13,7 +13,8 @@
 
 ## 版本
 
-- v1.6.0（当前）：更名 **Ego Loop**，控制台 V2 视觉层，新增快捷提问、网页上传 PNG 跑 `imgstat-v1`、迭代记录。
+- v1.7.0（当前）：改为**期末考核作业**叙事。新增作业档案页（封面 / 要求对照 / 18 周工作流 / 证据链 / 文档 / 自评），原控制台独立为 `/console.html` 运行台；新增 `workflow/`（`weeks.json`、`checklist.md`、`traceability.md`、`README.md`）与 `/api/workflow` 接口；README 重写为作业说明。
+- v1.6.0：更名 **Ego Loop**，控制台 V2 视觉层，新增快捷提问、网页上传 PNG 跑 `imgstat-v1`、迭代记录。
 - v1.5.0：新增 `imgstat-v1` 真实图像质量门控、host 实时遥测、CI、`scripts/verify.sh`、真机联调指南。
 - v1.4.0：完整 18 周证据包、T01—T12 12/12 PASS、六单元提交索引。
 - v1.3.0：视觉闭环、多源上下文、主动提醒与用户纠错。

@@ -42,6 +42,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const WEB_DIR = path.join(ROOT, 'web');
 const DOCS_DIR = path.join(ROOT, 'docs');
+const WORKFLOW_DIR = path.join(ROOT, 'workflow');
 const PORT = Number(process.env.PORT || 8787);
 
 const DEVICE_ID = process.env.EGOLINK_DEVICE || 'egolink-dev-01';
@@ -124,7 +125,7 @@ const route = (method, pattern, handler) => routes.push({ method, pattern, handl
 route('GET', /^\/api\/health$/, () => ({
   ok: true,
   service: 'egolink-server',
-  version: '1.6.0',
+  version: '1.7.0',
   rules_version: RULES_VERSION,
   vision_model: VISION_ENDPOINT ? MODEL_VERSION : 'stub-v0（链路）+ imgstat-v1（真实图像门控）',
   vision_endpoint: VISION_ENDPOINT ? 'configured' : 'stub',
@@ -407,6 +408,37 @@ route('GET', /^\/api\/docs\/(.+)$/, (req, m) => {
   return { slug, title: (md.match(/^#\s+(.+)$/m) || [, slug])[1], html: renderMarkdown(md), chars: md.length };
 });
 
+/* ------------------------- 作业工作流（18 周档案） ------------------------- */
+route('GET', /^\/api\/workflow$/, () => {
+  const file = path.join(WORKFLOW_DIR, 'weeks.json');
+  if (!fs.existsSync(file)) return { error: 'no_workflow', weeks: [], counts: {} };
+  const wf = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const counts = { done: 0, partial: 0, pending: 0 };
+  for (const w of wf.weeks || []) counts[w.status] = (counts[w.status] || 0) + 1;
+  const verify = {};
+  for (const w of wf.weeks || []) verify[w.verify] = (verify[w.verify] || 0) + 1;
+  const hours = (wf.weeks || []).reduce(
+    (a, w) => ({ th: a.th + (w.th || 0), pr: a.pr + (w.pr || 0) }),
+    { th: 0, pr: 0 }
+  );
+  return {
+    ...wf,
+    counts,
+    verify_counts: verify,
+    total_weeks: (wf.weeks || []).length,
+    hours_sum: { ...hours, total: hours.th + hours.pr },
+    source: 'workflow/weeks.json',
+  };
+});
+
+route('GET', /^\/api\/workflow\/(checklist|traceability|readme)$/, (req, m) => {
+  const name = { checklist: 'checklist.md', traceability: 'traceability.md', readme: 'README.md' }[m[1]];
+  const file = path.join(WORKFLOW_DIR, name);
+  if (!fs.existsSync(file)) return { error: 'not_found', name };
+  const md = fs.readFileSync(file, 'utf8');
+  return { name, html: renderMarkdown(md), chars: md.length };
+});
+
 /* ------------------------------- 请求分发 ------------------------------- */
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
@@ -441,7 +473,10 @@ const server = http.createServer(async (req, res) => {
   if (pathname.startsWith('/frames/')) {
     return serveFile(res, path.join(DATA_DIR, 'frames', path.basename(pathname)));
   }
-  if (pathname === '/' || pathname === '/index.html') {
+  if (pathname === '/console' || pathname === '/console.html') {
+    return serveFile(res, path.join(WEB_DIR, 'console.html'));
+  }
+  if (pathname === '/dossier' || pathname === '/' || pathname === '/index.html') {
     return serveFile(res, path.join(WEB_DIR, 'index.html'));
   }
   if (pathname.startsWith('/assets/')) {
@@ -449,7 +484,6 @@ const server = http.createServer(async (req, res) => {
     if (!file.startsWith(WEB_DIR)) return send(res, 403, { error: 'forbidden' });
     return serveFile(res, file);
   }
-  if (pathname === '/console') return serveFile(res, path.join(WEB_DIR, 'index.html'));
 
   return send(res, 404, { error: 'not_found', path: pathname });
 });
