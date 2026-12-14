@@ -2,15 +2,16 @@
   "id": "T07",
   "title": "多源冲突保留最后有效信息并说明不足",
   "status": "pass",
-  "at": "2026-12-11T03:40:33.348Z",
+  "at": "2026-12-14T01:09:04.281Z",
   "detail": "注入 40→1200→60 lux 三次观测，命中 <code>value_jump</code> 冲突；注入 unsynced 时钟观测命中 <code>clock_unsynced</code>。处理策略为「保留最新有效值并标注波动，不自动判定设备故障」。",
   "evidence": "evidence/raw/T07.json",
   "facts": {
     "conflict_types": [
       "value_jump",
       "clock_unsynced",
-      "backfill_mixed"
+      "backfill_mixed",
+      "low_confidence_vision"
     ]
   },
-  "duration_ms": 24
+  "duration_ms": 28
 }

@@ -2,12 +2,12 @@
   "id": "T09",
   "title": "断网时本地能力运行，联网能力明确不可用",
   "status": "pass",
-  "at": "2026-12-11T03:40:33.408Z",
+  "at": "2026-12-14T01:09:04.342Z",
   "detail": "断网后设备侧完成本地取帧与分类（<code>run_location=device</code>，结果留在本地队列），服务端观测数保持 31 不变；恢复后补传。能力表明确区分本地可用与联网依赖（共 4 项本地 / 5 项联网）。",
   "evidence": "evidence/raw/T09.json",
   "facts": {
     "local_result": "静止",
     "queued": 0
   },
-  "duration_ms": 15
+  "duration_ms": 19
 }

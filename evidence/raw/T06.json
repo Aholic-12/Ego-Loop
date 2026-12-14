@@ -2,12 +2,12 @@
   "id": "T06",
   "title": "区分未尝试、失败、成功、陈旧，上次数据不得标为当前成功",
   "status": "pass",
-  "at": "2026-12-11T03:40:33.322Z",
+  "at": "2026-12-14T01:09:04.252Z",
   "detail": "来源缺失 → <code>synthetic</code> 并写入 origin_not_declared；3 分钟前的观测判为 stale（阈值 60s）；failed 状态 usable=false。页面显示「最后一次有效时间」而非「当前成功」。",
   "evidence": "evidence/raw/T06.json",
   "facts": {
     "light_freshness": "ok",
     "th_freshness": "failed"
   },
-  "duration_ms": 24
+  "duration_ms": 28
 }

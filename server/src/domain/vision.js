@@ -4,6 +4,7 @@ import { db, getDevice, latestObservation, insertFeedback } from '../db.js';
 import { nowIso, newRecordId, round, clamp } from '../util.js';
 import { ingestOne } from './observation.js';
 import { emitState } from './feedback.js';
+import { analyzeImage } from './image.js';
 
 const FRAME_DIR = path.resolve(process.env.EGOLINK_DATA_DIR || path.resolve(process.cwd(), 'data'), 'frames');
 if (!fs.existsSync(FRAME_DIR)) fs.mkdirSync(FRAME_DIR, { recursive: true });
@@ -289,4 +290,101 @@ export function correctVision(logId, { correctLabel, note = null }) {
 
 export function visionLogs({ limit = 20 } = {}) {
   return db.prepare('SELECT * FROM vision_logs ORDER BY id DESC LIMIT ?').all(limit);
+}
+
+
+/* ───────────────────── 真实图像质量分析（第 8 周保底任务） ───────────────────── */
+
+const QUALITY_LABEL = {
+  usable: '画面可用',
+  occluded: '画面被遮挡',
+  too_dark: '画面过暗',
+  overexposed: '画面过曝',
+  low_detail: '细节不足',
+};
+
+/**
+ * 接收一张真实 PNG，做像素级质量/遮挡判定并落库。
+ * 与 stub 的区别：输入是真实字节、结论来自真实统计，model_version=imgstat-v1。
+ */
+export function analyzeRealImage(deviceId, { imageBase64, capturedAt = null, note = null } = {}) {
+  if (!getDevice(deviceId)) throw new Error(`未登记设备：${deviceId}`);
+  if (!imageBase64 || typeof imageBase64 !== 'string') throw new Error('缺少 image_base64');
+  const b64 = imageBase64.replace(/^data:image\/png;base64,/, '');
+  const buf = Buffer.from(b64, 'base64');
+  if (buf.length < 64) throw new Error('图像数据为空');
+  if (buf.length > 8 * 1024 * 1024) throw new Error('图像超过 8MB');
+
+  const t0 = Date.now();
+  const result = analyzeImage(buf);
+  const file = `${newRecordId('real')}.png`;
+  fs.writeFileSync(path.join(FRAME_DIR, file), buf);
+  const imageRef = `/frames/${file}`;
+  const recordId = newRecordId(deviceId);
+
+  const { obs } = ingestOne({
+    record_id: recordId,
+    device_id: deviceId,
+    source: 'vision',
+    status: 'ok',
+    captured_at: capturedAt || nowIso(),
+    time_quality: 'synced',
+    unit: null,
+    value_json: {
+      image_ref: imageRef,
+      kind: 'image_quality',
+      width: result.width,
+      height: result.height,
+      quality_label: result.label,
+      quality_label_cn: QUALITY_LABEL[result.label] || result.label,
+      reason: result.reason,
+      score: result.score,
+      score_type: result.score_type,
+      model_version: result.model_version,
+      metrics: result.metrics,
+    },
+    data_origin: 'live',
+    delivery: 'realtime',
+    note: note || `真实图像质量分析：${result.label}`,
+  });
+
+  const band = result.valid ? 'accept' : 'reject';
+  const status = result.valid ? 'accepted' : 'rejected';
+  const r = db
+    .prepare(
+      `INSERT INTO vision_logs (at,observation_id,device_id,model_version,label,score,score_type,status,band,latency_ms,data_origin,image_ref)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
+    )
+    .run(
+      nowIso(),
+      recordId,
+      deviceId,
+      result.model_version,
+      QUALITY_LABEL[result.label] || result.label,
+      result.score,
+      result.score_type,
+      status,
+      band,
+      Date.now() - t0,
+      'live',
+      imageRef
+    );
+
+  emitState(deviceId, result.valid ? 'capture_ok' : 'stale_warning', {
+    triggerRef: recordId,
+    message: result.valid ? '真实图像可用' : `真实图像不可用：${QUALITY_LABEL[result.label]}`,
+  });
+
+  return {
+    ok: true,
+    log_id: Number(r.lastInsertRowid),
+    observation_id: recordId,
+    image_ref: imageRef,
+    ...result,
+    quality_label_cn: QUALITY_LABEL[result.label] || result.label,
+    thresholds: THRESHOLDS,
+    explain: result.valid
+      ? `${result.reason}；质量分 ${result.score}（启发式，非分类概率），可进入后续识别`
+      : `${result.reason}；建议重新取帧或清理遮挡后再识别`,
+  };
 }

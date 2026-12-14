@@ -13,6 +13,7 @@ export const SOURCE_META = {
   button: { label: '按键', unit: null, range: null, staleMs: 300_000 },
   vision: { label: '视觉', unit: null, range: null, staleMs: 180_000 },
   system: { label: '设备状态', unit: null, range: null, staleMs: 60_000 },
+  host: { label: '主机负载', unit: '%', range: [0, 100], staleMs: 15_000 },
 };
 
 export const VALID_ORIGINS = ['live', 'replay', 'synthetic'];
@@ -266,7 +267,14 @@ export function formatValue(obs) {
   if (obs.source === 'imu' && obs.value_json) {
     return `倾角 ${round(obs.value_json.tilt_deg, 1)}°`;
   }
+  if (obs.source === 'host' && obs.value_json) {
+    const j = obs.value_json;
+    return `CPU ${round(j.cpu_pct, 1)}% / 内存 ${round(j.mem_pct, 0)}%`;
+  }
   if (obs.source === 'vision' && obs.value_json) {
+    if (obs.value_json.quality_label_cn) {
+      return `${obs.value_json.quality_label_cn} · ${obs.value_json.score}`;
+    }
     if (obs.value_json.label && obs.value_json.score !== undefined) {
       return `${obs.value_json.label} · score ${obs.value_json.score}`;
     }

@@ -2,14 +2,14 @@
   "id": "T04",
   "title": "低置信度、异常结构输出与越界请求处理",
   "status": "pass",
-  "at": "2026-12-11T03:40:32.896Z",
-  "detail": "拒绝 3 类异常输入（bad_source / bad_value / unknown_device）；越界请求 decision=refuse 且不产生命令；白名单外动作返回 400；视觉多轮采样命中 band=clarify/accept，低置信度转澄清或拒识。",
+  "at": "2026-12-14T01:09:03.818Z",
+  "detail": "拒绝 3 类异常输入（bad_source / bad_value / unknown_device）；越界请求 decision=refuse 且不产生命令；白名单外动作返回 400；视觉多轮采样命中 band=accept/clarify，低置信度转澄清或拒识。",
   "evidence": "evidence/raw/T04.json",
   "facts": {
     "bands": [
-      "clarify",
-      "accept"
+      "accept",
+      "clarify"
     ]
   },
-  "duration_ms": 160
+  "duration_ms": 166
 }

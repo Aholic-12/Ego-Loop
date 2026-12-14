@@ -1,0 +1,117 @@
+{
+  "run_at": "2026-12-14T01:08:05.503Z",
+  "env": {
+    "platform": "win32",
+    "base": "http://localhost:8787",
+    "device": "egolink-dev-01"
+  },
+  "algorithm": "imgstat-v1（亮度/对比度/边缘/熵/遮挡块比例）",
+  "honest_note": "输入为真实屏幕截图、真实照片样本与由截图加工的遮挡对照图；不是摄像头实拍，也不是训练模型精度。",
+  "cases": [
+    {
+      "input": "evidence/frames/screen-live.png",
+      "image_ref": "/frames/obs_real_e115adc4.png",
+      "observation_id": "obs_kdev01_13c9e891",
+      "label": "usable",
+      "quality_label_cn": "画面可用",
+      "score": 0.574,
+      "score_type": "heuristic_quality",
+      "metrics": {
+        "mean_luma": 48.1,
+        "std_luma": 69.9,
+        "dark_ratio": 0.566,
+        "bright_ratio": 0.071,
+        "edge_density": 0.0298,
+        "entropy_bits": 2.27,
+        "dark_block_ratio": 0.391,
+        "flat_block_ratio": 0.281,
+        "colorfulness": 0.024,
+        "p05": 4,
+        "p95": 252
+      },
+      "explain": "画面有足够亮度与纹理，可用于后续识别；质量分 0.574（启发式，非分类概率），可进入后续识别",
+      "latency_ms": 83
+    },
+    {
+      "input": "evidence/frames/screen-occluded.png",
+      "image_ref": "/frames/obs_real_62b76c20.png",
+      "observation_id": "obs_kdev01_4457f76c",
+      "label": "occluded",
+      "quality_label_cn": "画面被遮挡",
+      "score": 0.255,
+      "score_type": "heuristic_quality",
+      "metrics": {
+        "mean_luma": 30.7,
+        "std_luma": 63.9,
+        "dark_ratio": 0.702,
+        "bright_ratio": 0.05,
+        "edge_density": 0.0197,
+        "entropy_bits": 1.87,
+        "dark_block_ratio": 0.672,
+        "flat_block_ratio": 0.375,
+        "colorfulness": 0.02,
+        "p05": 4,
+        "p95": 244
+      },
+      "explain": "画面 70% 接近全黑、67% 区块无纹理且边缘稀疏，判定被遮挡；建议重新取帧或清理遮挡后再识别",
+      "latency_ms": 63
+    },
+    {
+      "input": "evidence/frames/photo-live.png",
+      "image_ref": "/frames/obs_real_2b841654.png",
+      "observation_id": "obs_kdev01_06240216",
+      "label": "usable",
+      "quality_label_cn": "画面可用",
+      "score": 0.838,
+      "score_type": "heuristic_quality",
+      "metrics": {
+        "mean_luma": 135.9,
+        "std_luma": 61.2,
+        "dark_ratio": 0.05,
+        "bright_ratio": 0,
+        "edge_density": 0.0255,
+        "entropy_bits": 4.22,
+        "dark_block_ratio": 0,
+        "flat_block_ratio": 0.156,
+        "colorfulness": 0.911,
+        "p05": 28,
+        "p95": 196
+      },
+      "explain": "画面有足够亮度与纹理，可用于后续识别；质量分 0.838（启发式，非分类概率），可进入后续识别",
+      "latency_ms": 37
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实截图被判定可用",
+      "pass": true,
+      "actual": "usable"
+    },
+    {
+      "name": "遮挡图被拒绝",
+      "pass": true,
+      "actual": "occluded"
+    },
+    {
+      "name": "遮挡图质量分低于可用图",
+      "pass": true,
+      "actual": "0.255 < 0.574"
+    },
+    {
+      "name": "真实照片被判定可用",
+      "pass": true,
+      "actual": "usable"
+    },
+    {
+      "name": "分数类型标注为启发式",
+      "pass": true,
+      "actual": "heuristic_quality"
+    },
+    {
+      "name": "图像尺寸有效",
+      "pass": true,
+      "actual": "2560x1440"
+    }
+  ],
+  "pass": true
+}

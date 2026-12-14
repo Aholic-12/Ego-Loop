@@ -33,7 +33,7 @@ import {
 } from './domain/command.js';
 import { snapshot, detectConflicts, setPreference, resetPreference, RULES_VERSION } from './domain/context.js';
 import { handleText, nluLogs, INTENTS } from './domain/nlu.js';
-import { captureSnapshot, infer, correctVision, visionLogs, THRESHOLDS, MODEL_VERSION, VISION_ENDPOINT } from './domain/vision.js';
+import { captureSnapshot, infer, correctVision, visionLogs, analyzeRealImage, THRESHOLDS, MODEL_VERSION, VISION_ENDPOINT } from './domain/vision.js';
 import { emitState, STATE_RECIPES, auditRecipes, feedbackFor, CHANNELS } from './domain/feedback.js';
 import { metrics, latencyTable } from './domain/metrics.js';
 import { renderMarkdown } from './md.js';
@@ -85,7 +85,7 @@ function readBody(req) {
     let size = 0;
     req.on('data', (c) => {
       size += c.length;
-      if (size > 6 * 1024 * 1024) {
+      if (size > 12 * 1024 * 1024) {
         reject(new Error('payload too large'));
         req.destroy();
         return;
@@ -124,10 +124,11 @@ const route = (method, pattern, handler) => routes.push({ method, pattern, handl
 route('GET', /^\/api\/health$/, () => ({
   ok: true,
   service: 'egolink-server',
-  version: '1.4.0',
+  version: '1.5.0',
   rules_version: RULES_VERSION,
-  vision_model: MODEL_VERSION,
+  vision_model: VISION_ENDPOINT ? MODEL_VERSION : 'stub-v0（链路）+ imgstat-v1（真实图像门控）',
   vision_endpoint: VISION_ENDPOINT ? 'configured' : 'stub',
+  image_gate: 'imgstat-v1',
   now: nowIso(),
   device: DEVICE_ID,
 }));
@@ -263,6 +264,16 @@ route('POST', /^\/api\/vision\/capture$/, async (req) => {
 route('POST', /^\/api\/vision\/infer$/, async (req) => {
   const body = await readBody(req);
   return infer(body.device_id || DEVICE_ID, { observationId: body.observation_id || null });
+});
+
+/** 真实图像质量分析：接收 PNG base64，像素级判定画面可用性/遮挡 */
+route('POST', /^\/api\/vision\/analyze$/, async (req) => {
+  const body = await readBody(req);
+  return analyzeRealImage(body.device_id || DEVICE_ID, {
+    imageBase64: body.image_base64,
+    capturedAt: body.captured_at || null,
+    note: body.note || null,
+  });
 });
 
 route('POST', /^\/api\/vision\/correct$/, async (req) => {

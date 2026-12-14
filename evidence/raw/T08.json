@@ -2,7 +2,7 @@
   "id": "T08",
   "title": "主动提醒可忽略/纠正/恢复默认，重复事件不持续打扰",
   "status": "pass",
-  "at": "2026-12-11T03:40:33.373Z",
+  "at": "2026-12-14T01:09:04.310Z",
   "detail": "首次提醒覆盖 3 个通道（screen/led/buzzer）；1 秒内重复触发被抑制 3 条；偏好写入 → 上下文可见 → 可恢复默认；非法偏好项被拒绝。",
   "evidence": "evidence/raw/T08.json",
   "facts": {
@@ -13,5 +13,5 @@
     ],
     "suppressed": 3
   },
-  "duration_ms": 33
+  "duration_ms": 31
 }
