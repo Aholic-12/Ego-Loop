@@ -388,7 +388,7 @@ index = {
     "title": "期末考核作业 · 迭代数据与证据索引",
     "course": WEEKS.get("course", "AI交互原型与用户体验设计"),
     "course_version": WEEKS.get("course_version", "V2.1"),
-    "student": WEEKS.get("student", {"name": "周兵", "student_id": "待填"}),
+    "student": WEEKS.get("student", {"name": "郑镰凯", "student_id": "2023400176"}),
     "generated_at": GENERATED_AT,
     "generator": "scripts/gen-iteration-data.py",
     "counts": {

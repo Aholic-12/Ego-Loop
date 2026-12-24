@@ -40,9 +40,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "51e1496b045e80ac1f9c92b2b9b8144e89d66a3e1ae6c424b8730cb3e0f07d0e",
-    "bytes": 8495,
-    "modified_at": "2026-12-14T02:20:10+00:00"
+    "sha256": "f0b5b2acc380b6a8d531624cba75840358c5e902e8482630245b6a24a560d336",
+    "bytes": 2283,
+    "modified_at": "2026-12-24T06:00:41+00:00"
   },
   {
     "path": "board-sim/device-agent.mjs",
@@ -157,9 +157,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "84d0bed3a878f88ca97c4b310ae335b6d2c33a275f4bdfc798a2ac36c5849994",
-    "bytes": 4923,
-    "modified_at": "2026-12-14T01:53:34+00:00"
+    "sha256": "0fbb89f8d3c34c2e9ed4038bc37f21c2f825c716067715f52bb1907dabb0ee1f",
+    "bytes": 4807,
+    "modified_at": "2026-12-24T06:02:09+00:00"
   },
   {
     "path": "docs/02-接口与状态说明.md",
@@ -201,9 +201,9 @@
         17
       ]
     },
-    "sha256": "c0f891299aca2ab88e6e381934fe06ff3e9a518b3df221f253ab3c316ded9c30",
-    "bytes": 3918,
-    "modified_at": "2026-12-11T03:36:47+00:00"
+    "sha256": "9822894c4cfd60cb25868c32c15519e98eb05cc37f2337da2fb74a48c7014265",
+    "bytes": 3759,
+    "modified_at": "2026-12-24T06:01:11+00:00"
   },
   {
     "path": "docs/05-AI使用说明.md",
@@ -315,9 +315,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "793b9f7d26aea2d2e35a7478374e7c6400f611794eb009b560f70a9b9c7e9c07",
-    "bytes": 6938,
-    "modified_at": "2026-12-14T02:20:15+00:00"
+    "sha256": "e1a170941b1cf0fb0cf08e0d28c83a878b2ec78ef9b984d623e02c1bbc682278",
+    "bytes": 6540,
+    "modified_at": "2026-12-24T06:02:32+00:00"
   },
   {
     "path": "docs/user-tests/round1.md",
@@ -1355,9 +1355,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "bd16ad4dd441a841c0cc51a526abf1c9eaab1a3b7e9576ee4e0148d752d0567f",
-    "bytes": 20607,
-    "modified_at": "2026-12-14T02:19:57+00:00"
+    "sha256": "e325a1ec3a15ec9a06c21ddf28c95ec9f7b1281f1b38ea76447482c8f6bde88c",
+    "bytes": 20614,
+    "modified_at": "2026-12-24T06:00:46+00:00"
   },
   {
     "path": "server/src/domain/command.js",
@@ -1539,9 +1539,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "906ef76f08355b05209c68911e025664f377d908beaeff4878c005ae43cecd3d",
-    "bytes": 9039,
-    "modified_at": "2026-12-14T01:58:02+00:00"
+    "sha256": "a55052c30329b281f67ab3e17d2a93054852f3c2b1ee6467722cf74b8c2f22d0",
+    "bytes": 9042,
+    "modified_at": "2026-12-24T06:00:46+00:00"
   },
   {
     "path": "workflow/README.md",
@@ -1555,9 +1555,9 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "88c21740a32b87e1e269f8c5c5b05c261c010f6635aeadf68a13e2b779051abc",
-    "bytes": 3080,
-    "modified_at": "2026-12-14T01:53:17+00:00"
+    "sha256": "62d5c6f6cb28e09850429a0abdc3702f333c314d62578f51df86f5f8b24c9d87",
+    "bytes": 1030,
+    "modified_at": "2026-12-24T06:01:38+00:00"
   },
   {
     "path": "workflow/checklist.md",
@@ -1573,7 +1573,7 @@
     },
     "sha256": "b023813076918ab5d85e8c67e0807999c2ac8a8495bc60b2de22c7b75cdd41c7",
     "bytes": 4960,
-    "modified_at": "2026-12-14T02:07:20+00:00"
+    "modified_at": "2026-12-24T06:02:18+00:00"
   },
   {
     "path": "workflow/traceability.md",
@@ -1603,8 +1603,8 @@
       "issues": [],
       "weeks": []
     },
-    "sha256": "24554c2df6b1da9d3e655029c114437e4723f93d447cd795e995564a1faa199c",
-    "bytes": 17327,
-    "modified_at": "2026-12-14T02:07:20+00:00"
+    "sha256": "b8d884d8f7a4f350908939306e07c867a869c85917fe67836dee0eef258710bb",
+    "bytes": 17310,
+    "modified_at": "2026-12-24T06:02:18+00:00"
   }
 ]

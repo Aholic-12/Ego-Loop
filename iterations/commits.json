@@ -1,5 +1,27 @@
 [
   {
+    "sha": "30b4bf14cfa41b1bc32682c32d96d9ad1ee41196",
+    "short": "30b4bf1",
+    "date": "2026-12-14T10:20:27+08:00",
+    "subject": "新增可核验的迭代数据与证据索引：自动提取+哈希校验",
+    "unit": null,
+    "changed_files": [
+      "README.md",
+      "\"docs/12-\\350\\277\\255\\344\\273\\243\\350\\256\\260\\345\\275\\225.md\"",
+      "iterations/README.md",
+      "iterations/commits.json",
+      "iterations/evidence.json",
+      "iterations/index.json",
+      "iterations/issues.json",
+      "iterations/iterations.json",
+      "iterations/ledger.md",
+      "iterations/tests.json",
+      "scripts/gen-iteration-data.py",
+      "scripts/verify-iteration-data.py"
+    ],
+    "changed_count": 12
+  },
+  {
     "sha": "99bb52f51fb0e86899789035655471eac52049ab",
     "short": "99bb52f",
     "date": "2026-12-14T10:10:22+08:00",
