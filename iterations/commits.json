@@ -1,5 +1,62 @@
 [
   {
+    "sha": "9b2bafeb079ad008f52591351f7ea8ff4dee8a78",
+    "short": "9b2bafe",
+    "date": "2026-12-24T14:03:42+08:00",
+    "subject": "合并远程 README 标题，保留精简版与郑镰凯署名",
+    "unit": null,
+    "changed_files": [
+      "README.md"
+    ],
+    "changed_count": 1
+  },
+  {
+    "sha": "a28115358c49a8025723284045673ed5b536b3ee",
+    "short": "a281153",
+    "date": "2026-12-24T14:02:37+08:00",
+    "subject": "精简仓库文字，署名改为郑镰凯 2023400176",
+    "unit": null,
+    "changed_files": [
+      "README.md",
+      "\"docs/01-\\351\\203\\250\\347\\275\\262\\344\\270\\216\\347\\211\\210\\346\\234\\254\\350\\257\\264\\346\\230\\216.md\"",
+      "\"docs/04-\\344\\270\\252\\344\\272\\272\\350\\277\\201\\347\\247\\273\\350\\264\\241\\347\\214\\256\\347\\264\\242\\345\\274\\225.md\"",
+      "\"docs/12-\\350\\277\\255\\344\\273\\243\\350\\256\\260\\345\\275\\225.md\"",
+      "iterations/commits.json",
+      "iterations/evidence.json",
+      "iterations/index.json",
+      "iterations/ledger.md",
+      "scripts/gen-iteration-data.py",
+      "scripts/gen-workflow.py",
+      "web/console.html",
+      "web/index.html",
+      "workflow/README.md",
+      "workflow/weeks.json"
+    ],
+    "changed_count": 14
+  },
+  {
+    "sha": "7752621be5e7284b944ac0ce38355d0fd07ef72c",
+    "short": "7752621",
+    "date": "2026-12-14T11:10:30+08:00",
+    "subject": "Update README.md",
+    "unit": null,
+    "changed_files": [
+      "README.md"
+    ],
+    "changed_count": 1
+  },
+  {
+    "sha": "826368eea9797b18bba0ee0d5b2d9f7a51e46c7c",
+    "short": "826368e",
+    "date": "2026-12-14T11:10:06+08:00",
+    "subject": "Update README.md",
+    "unit": null,
+    "changed_files": [
+      "README.md"
+    ],
+    "changed_count": 1
+  },
+  {
     "sha": "30b4bf14cfa41b1bc32682c32d96d9ad1ee41196",
     "short": "30b4bf1",
     "date": "2026-12-14T10:20:27+08:00",
